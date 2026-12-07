@@ -192,7 +192,7 @@ export function OverviewWorkbench({ catalog }: OverviewWorkbenchProps) {
                   onValueChange={setHeroDates}
                 >
                   <DatePicker.Trigger placeholder="Select dates" clearable />
-                  <DatePicker.Content />
+                  <DatePicker.Content placement="bottom-end" />
                 </DatePicker.Root>
               </div>
             </div>

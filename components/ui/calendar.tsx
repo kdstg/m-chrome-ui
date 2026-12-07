@@ -729,10 +729,9 @@ export function CalendarRoot(props: CalendarProps) {
       {view === "days" ? (
         <div
           className={cn(
-            "grid gap-6",
             numberOfMonths === 2
-              ? "grid-cols-1 md:grid-cols-2"
-              : "grid-cols-1"
+              ? "flex flex-col items-start gap-6 sm:flex-row"
+              : "flex flex-col items-start"
           )}
         >
           {monthsToRender.map((monthDate, monthIdx) => {
@@ -755,7 +754,7 @@ export function CalendarRoot(props: CalendarProps) {
             return (
               <div
                 key={`${monthDate.getFullYear()}-${monthDate.getMonth()}`}
-                className="w-[252px]"
+                className="w-[252px] shrink-0"
               >
                 {/* Fixed-height Header */}
                 <div className="mb-2 flex h-9 items-center justify-between">

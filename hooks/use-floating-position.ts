@@ -123,11 +123,19 @@ export function useFloatingPosition({
     window.addEventListener("resize", handleReposition);
     window.addEventListener("scroll", handleReposition, true);
 
+    const floating = floatingRef.current;
+    let resizeObserver: ResizeObserver | null = null;
+    if (floating && typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(() => updatePosition());
+      resizeObserver.observe(floating);
+    }
+
     return () => {
       window.removeEventListener("resize", handleReposition);
       window.removeEventListener("scroll", handleReposition, true);
+      resizeObserver?.disconnect();
     };
-  }, [open, updatePosition]);
+  }, [open, floatingRef, updatePosition]);
 
   return position;
 }

@@ -385,7 +385,7 @@ export function InstallSection({
                 <div
                   role="tablist"
                   aria-label="Source files"
-                  className="flex items-center gap-1 overflow-x-auto rounded-[100px] bg-[var(--ui-track)] p-[4px] [scrollbar-width:thin]"
+                  className="flex items-center gap-1 overflow-x-auto rounded-[100px] bg-[var(--ui-track)] p-[4px]"
                 >
                   {selectedItem.files.map((file, idx) => {
                     const active = idx === selectedFileIndex;

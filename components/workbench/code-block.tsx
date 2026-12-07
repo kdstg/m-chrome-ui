@@ -261,7 +261,7 @@ export function CodeBlock({
           className
         )}
       >
-        <pre className="min-w-0 flex-1 overflow-x-auto font-mono text-[13px] leading-[1.65] [scrollbar-width:thin]">
+        <pre className="min-w-0 flex-1 overflow-x-auto font-mono text-[13px] leading-[1.65]">
           <code>
             {lines.map((lineTokens, lineIdx) => (
               <span key={lineIdx} className="block whitespace-pre">
@@ -327,7 +327,7 @@ export function CodeBlock({
           maxHeight:
             typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight,
         }}
-        className="overflow-auto [scrollbar-width:thin]"
+        className="overflow-auto"
       >
         <pre className="p-4 font-mono text-[13px] leading-[1.65]">
           <code className="block w-max min-w-full">

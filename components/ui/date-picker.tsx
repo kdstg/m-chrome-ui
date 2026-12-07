@@ -549,7 +549,7 @@ export function DatePickerContent({
           }
           className={cn(
             "ui-overlay-surface z-[var(--ui-z-popover)] rounded-[20px] p-4",
-            "max-w-[calc(100vw-24px)] overflow-x-auto",
+            "w-max max-w-[calc(100vw-24px)] overflow-x-auto",
             className
           )}
           {...(rest as Record<string, unknown>)}
