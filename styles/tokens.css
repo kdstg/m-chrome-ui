@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Obsidian Bento UI Component System Specification v4.0
+   Luminance Stepping, Dual Inner-Shadow Glass Sheen & Warm Alabaster Parity
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* --- Surfaces (Distinct Luminance Steps — Dark Default) --- */
+  --ui-bg: #0c0a09;
+  --ui-card: #191818;
+  --ui-tile: #252525;
+  --ui-track: #1c1917;
+  --ui-tab-active: #252323;
+  --ui-slider-rail: rgba(255, 255, 255, 0.09);
+  --ui-overlay: rgba(24, 23, 23, 0.96);
+  --ui-scrim: rgba(0, 0, 0, 0.62);
+
+  /* --- Inner Lighting & Hairlines --- */
+  --ui-hairline: rgba(255, 255, 255, 0.07);
+  --ui-hairline-strong: rgba(255, 255, 255, 0.14);
+  --ui-inner-glow: rgba(255, 255, 255, 0.03);
+  --ui-inner-specular: rgba(255, 255, 255, 0.075);
+
+  /* --- Ink Hierarchy --- */
+  --ui-fg: #ffffff;
+  --ui-fg-secondary: rgba(255, 255, 255, 0.72);
+  --ui-fg-muted: rgba(255, 255, 255, 0.64);
+  --ui-fg-disabled: rgba(255, 255, 255, 0.36);
+  --ui-fg-inverse: #0c0a09;
+
+  /* --- Default Neutral CTA --- */
+  --ui-cta-bg: #ffffff;
+  --ui-cta-bg-hover: #eceae6;
+  --ui-cta-fg: #0c0a09;
+
+  /* --- Pluggable Accent Slot (<=10% Viewport Cap) --- */
+  --ui-accent: #3b82f6;
+  --ui-accent-deep: #2563eb;
+  --ui-accent-active: var(--ui-accent);
+  --ui-accent-fg: #ffffff;
+  --ui-accent-tint: rgba(59, 130, 246, 0.14);
+  --ui-accent-border: rgba(59, 130, 246, 0.28);
+  --ui-focus-ring: var(--ui-accent-active);
+
+  /* --- Semantic States (Isolated from Accent) --- */
+  --ui-success: #22c55e;
+  --ui-success-tint: rgba(34, 197, 94, 0.12);
+  --ui-warning: #f59e0b;
+  --ui-warning-tint: rgba(245, 158, 11, 0.12);
+  --ui-danger: #ef4444;
+  --ui-danger-tint: rgba(239, 68, 68, 0.12);
+  --ui-info: #38bdf8;
+  --ui-info-tint: rgba(56, 189, 248, 0.12);
+
+  /* --- Concentric Radii --- */
+  --ui-radius-card: 24px;
+  --ui-radius-tile: 20px;
+  --ui-radius-control: 16px;
+  --ui-radius-sm: 12px;
+  --ui-radius-pill: 100px;
+
+  /* --- Typography --- */
+  --ui-font-sans: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ui-font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  /* --- Motion --- */
+  --ui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ui-dur-fast: 140ms;
+  --ui-dur-base: 240ms;
+  --ui-dur-overlay: 300ms;
+  --ui-dur-slow: 600ms;
+
+  /* --- Z-Index Scale --- */
+  --ui-z-base: 0;
+  --ui-z-sticky: 20;
+  --ui-z-overlay: 40;
+  --ui-z-drawer: 50;
+  --ui-z-popover: 60;
+  --ui-z-modal: 70;
+  --ui-z-toast: 80;
+  --ui-z-tooltip: 90;
+
+  /* --- Default Density Multipliers --- */
+  --ui-card-pad: 36px;
+  --ui-tile-pad: 24px;
+  --ui-grid-gap: 32px;
+  --ui-control-h-md: 44px;
+
+  /* --- Slider & Dial Hardware Tokens (Dark) --- */
+  --ui-slider-thumb-bg: #ffffff;
+  --ui-slider-thumb-shadow: 0 2px 6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.2);
+  --ui-dial-knob-bg: linear-gradient(180deg, #222020 0%, #171616 100%);
+  --ui-dial-knob-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 10px 24px -6px rgba(0, 0, 0, 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.4);
+  --ui-input-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+  --ui-tab-shadow: none;
+  --ui-overlay-shadow: inset 0 1px 0 0 var(--ui-inner-specular),
+    0 24px 56px -12px rgba(0, 0, 0, 0.72),
+    0 8px 20px -4px rgba(0, 0, 0, 0.45);
+
+  /* --- Calm Monochrome Code Syntax Tokens (Dark) --- */
+  --ui-code-bg: #141312;
+  --ui-code-fg: rgba(255, 255, 255, 0.88);
+  --ui-code-keyword: #ffffff;
+  --ui-code-string: rgba(255, 255, 255, 0.68);
+  --ui-code-comment: rgba(255, 255, 255, 0.36);
+  --ui-code-punct: rgba(255, 255, 255, 0.46);
+  --ui-code-number: rgba(255, 255, 255, 0.82);
+  --ui-code-line-num: rgba(255, 255, 255, 0.24);
+}
+
+@theme inline {
+  --font-sans: var(--ui-font-sans);
+  --font-mono: var(--ui-font-mono);
+}
+
+/* ==========================================================================
+   Warm Alabaster Light Mode
+   ========================================================================== */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* --- Surfaces --- */
+  --ui-bg: #faf9f6;
+  --ui-card: #ffffff;
+  --ui-tile: #f4f5fa;
+  --ui-track: #efece8;
+  --ui-tab-active: #ffffff;
+  --ui-slider-rail: rgba(12, 10, 9, 0.1);
+  --ui-overlay: rgba(255, 255, 255, 0.96);
+  --ui-scrim: rgba(12, 10, 9, 0.3);
+
+  /* --- Lighting --- */
+  --ui-hairline: rgba(12, 10, 9, 0.08);
+  --ui-hairline-strong: rgba(12, 10, 9, 0.15);
+  --ui-inner-glow: rgba(12, 10, 9, 0.02);
+  --ui-inner-specular: rgba(255, 255, 255, 0.95);
+
+  /* --- Ink --- */
+  --ui-fg: #0c0a09;
+  --ui-fg-secondary: rgba(12, 10, 9, 0.72);
+  --ui-fg-muted: rgba(12, 10, 9, 0.62);
+  --ui-fg-disabled: rgba(12, 10, 9, 0.36);
+  --ui-fg-inverse: #ffffff;
+
+  /* --- Neutral CTA --- */
+  --ui-cta-bg: #0c0a09;
+  --ui-cta-bg-hover: #262321;
+  --ui-cta-fg: #ffffff;
+
+  /* --- Accent Swap --- */
+  --ui-accent-active: var(--ui-accent-deep);
+  --ui-accent-tint: rgba(37, 99, 235, 0.1);
+  --ui-accent-border: rgba(37, 99, 235, 0.26);
+  --ui-focus-ring: var(--ui-accent-deep);
+
+  /* --- Semantic States (AA on #FFFFFF) --- */
+  --ui-success: #15803d;
+  --ui-success-tint: rgba(21, 128, 61, 0.1);
+  --ui-warning: #b45309;
+  --ui-warning-tint: rgba(180, 83, 9, 0.1);
+  --ui-danger: #dc2626;
+  --ui-danger-tint: rgba(220, 38, 38, 0.1);
+  --ui-info: #1d4ed8;
+  --ui-info-tint: rgba(29, 78, 216, 0.1);
+
+  /* --- Slider & Dial Hardware Tokens (Light) --- */
+  --ui-slider-thumb-bg: #ffffff;
+  --ui-slider-thumb-shadow: 0 1px 4px rgba(12, 10, 9, 0.22), 0 0 0 1px rgba(12, 10, 9, 0.08);
+  --ui-dial-knob-bg: linear-gradient(180deg, #ffffff 0%, #f4f5fa 100%);
+  --ui-dial-knob-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 1),
+    0 8px 20px -6px rgba(12, 10, 9, 0.14),
+    0 1px 3px rgba(12, 10, 9, 0.08);
+  --ui-input-shadow: inset 0 1px 2px rgba(12, 10, 9, 0.08);
+  --ui-tab-shadow: 0 1px 3px rgba(12, 10, 9, 0.08), 0 0 0 1px rgba(12, 10, 9, 0.04);
+  --ui-overlay-shadow: 0 12px 32px -8px rgba(12, 10, 9, 0.14),
+    0 2px 6px rgba(12, 10, 9, 0.05),
+    inset 0 1px 0 0 var(--ui-inner-specular);
+
+  /* --- Calm Monochrome Code Syntax Tokens (Light) --- */
+  --ui-code-bg: #f1efea;
+  --ui-code-fg: rgba(12, 10, 9, 0.86);
+  --ui-code-keyword: #0c0a09;
+  --ui-code-string: rgba(12, 10, 9, 0.64);
+  --ui-code-comment: rgba(12, 10, 9, 0.38);
+  --ui-code-punct: rgba(12, 10, 9, 0.44);
+  --ui-code-number: rgba(12, 10, 9, 0.8);
+  --ui-code-line-num: rgba(12, 10, 9, 0.28);
+}
+
+/* ==========================================================================
+   Density Multipliers
+   ========================================================================== */
+
+[data-density="compact"] {
+  --ui-card-pad: 24px;
+  --ui-tile-pad: 16px;
+  --ui-grid-gap: 20px;
+  --ui-control-h-md: 38px;
+}
+
+[data-density="default"] {
+  --ui-card-pad: 36px;
+  --ui-tile-pad: 24px;
+  --ui-grid-gap: 32px;
+  --ui-control-h-md: 44px;
+}
+
+[data-density="comfortable"] {
+  --ui-card-pad: 44px;
+  --ui-tile-pad: 28px;
+  --ui-grid-gap: 36px;
+  --ui-control-h-md: 48px;
+}
+
+/* ==========================================================================
+   Base Root Styling
+   ========================================================================== */
+
+html {
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  font-family: var(--ui-font-sans);
+  scrollbar-gutter: stable;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  font-family: var(--ui-font-sans);
+  letter-spacing: 0.06px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color var(--ui-dur-base) var(--ui-ease),
+    color var(--ui-dur-base) var(--ui-ease);
+}
+
+/* ==========================================================================
+   Obsidian Bento v4.0 Surface Classes
+   ========================================================================== */
+
+.ui-bento-surface {
+  border: none;
+  box-shadow:
+    inset 0 0 16px 0 var(--ui-inner-glow),
+    inset 0 1px 0 0 var(--ui-inner-specular);
+  transition:
+    background-color var(--ui-dur-base) var(--ui-ease),
+    box-shadow var(--ui-dur-base) var(--ui-ease);
+}
+
+[data-theme="light"] .ui-bento-surface {
+  border: none;
+  box-shadow:
+    inset 0 0 16px 0 var(--ui-inner-glow),
+    inset 0 1px 0 0 var(--ui-inner-specular),
+    0 1px 2px rgba(12, 10, 9, 0.04),
+    0 0 0 1px rgba(12, 10, 9, 0.06);
+}
+
+.ui-overlay-surface {
+  background-color: var(--ui-overlay);
+  border: 1px solid var(--ui-hairline-strong);
+  border-radius: var(--ui-radius-control);
+  box-shadow: var(--ui-overlay-shadow);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility Override
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
