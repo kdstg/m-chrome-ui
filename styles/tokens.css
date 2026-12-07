@@ -126,10 +126,10 @@
   color-scheme: light;
 
   /* --- Surfaces --- */
-  --ui-bg: #faf9f6;
+  --ui-bg: #f8f9fc;
   --ui-card: #ffffff;
   --ui-tile: #f4f5fa;
-  --ui-track: #efece8;
+  --ui-track: #eaebf3;
   --ui-tab-active: #ffffff;
   --ui-slider-rail: rgba(12, 10, 9, 0.1);
   --ui-overlay: rgba(255, 255, 255, 0.96);
@@ -183,7 +183,7 @@
     inset 0 1px 0 0 var(--ui-inner-specular);
 
   /* --- Calm Monochrome Code Syntax Tokens (Light) --- */
-  --ui-code-bg: #f1efea;
+  --ui-code-bg: #eef0f7;
   --ui-code-fg: rgba(12, 10, 9, 0.86);
   --ui-code-keyword: #0c0a09;
   --ui-code-string: rgba(12, 10, 9, 0.64);
