@@ -16,6 +16,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_REGISTRY_URL || "http://localhost:3000"
+  ),
   title: {
     default: "M-Chrome UI — Monochrome-First Open-Code React Primitives",
     template: "%s · M-Chrome UI",
