@@ -273,7 +273,7 @@ export function ComboboxWorkbench({ registryItems }: ComboboxWorkbenchProps) {
             codeFilename="stack-tag-combobox.tsx"
           >
             <div className="flex flex-col gap-4 rounded-[var(--ui-radius-tile)] bg-[var(--ui-tile)] ui-bento-surface p-[var(--ui-tile-pad)]">
-              <div className="max-w-[560px]">
+              <div className="w-full">
                 <Combobox.Root
                   mode="multiple"
                   creatable

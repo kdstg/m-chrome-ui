@@ -590,6 +590,8 @@ export function ComboboxControl({
     }
   }
 
+  const hasChips = ctx.mode === "multiple" && ctx.multiValues.length > 0;
+
   return (
     <div
       ref={mergedRef}
@@ -608,7 +610,8 @@ export function ComboboxControl({
         }
       }}
       className={cn(
-        "flex min-h-[48px] w-full items-center justify-between gap-2 px-3 py-1.5",
+        "flex min-h-[46px] w-full justify-between gap-2 px-3 py-2",
+        hasChips ? "items-start" : "items-center",
         "rounded-[var(--ui-radius-control)] border border-transparent",
         surfaceClass,
         "transition-[border-color,box-shadow,background-color] duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)]",
@@ -624,7 +627,7 @@ export function ComboboxControl({
         {React.Children.toArray(leftContent)}
       </div>
       {rightActions.length > 0 || ctx.loading ? (
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex h-7 shrink-0 items-center gap-1">
           {React.Children.toArray(rightActions)}
           {!hasTrigger && ctx.loading ? (
             <Loader2
@@ -653,7 +656,7 @@ export function ComboboxChips({
     <div
       ref={ref}
       data-slot="combobox-chips"
-      className={cn("flex flex-wrap items-center gap-1.5", className)}
+      className={cn("contents", className)}
       {...rest}
     >
       {ctx.multiValues.map((val) => {
@@ -662,7 +665,7 @@ export function ComboboxChips({
           <span
             key={val}
             data-slot="combobox-chip"
-            className="inline-flex items-center gap-1 rounded-[8px] bg-[var(--ui-tile)] ui-bento-surface px-2 py-0.5 text-[13px] font-medium text-[var(--ui-fg)]"
+            className="inline-flex h-7 items-center gap-1 rounded-[8px] bg-[var(--ui-tile)] ui-bento-surface px-2 text-[13px] font-medium text-[var(--ui-fg)]"
           >
             <span>{label}</span>
             <button
@@ -822,7 +825,10 @@ export function ComboboxInput({
       }}
       onKeyDown={handleKeyDown}
       className={cn(
-        "min-w-[120px] flex-1 bg-transparent px-1 py-1 text-[14px] font-medium text-[var(--ui-fg)]",
+        "h-7 flex-1 bg-transparent px-1 text-[14px] font-medium text-[var(--ui-fg)]",
+        ctx.mode === "multiple" && ctx.multiValues.length > 0
+          ? "min-w-[60px]"
+          : "min-w-[120px]",
         "placeholder:font-normal placeholder:text-[var(--ui-fg-muted)] outline-none",
         ctx.disabled && "cursor-not-allowed",
         className
