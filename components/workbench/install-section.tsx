@@ -29,6 +29,7 @@ const SHORT_ITEM_LABELS: Record<string, string> = {
   select: "Select",
   combobox: "Combobox",
   "combobox-suite": "Full Suite",
+  "number-stepper": "Number Stepper",
   tokens: "Tokens",
 };
 

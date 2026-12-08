@@ -479,4 +479,44 @@ export const registryConfig = [
       },
     ],
   },
+  {
+    name: "number-stepper",
+    type: "registry:ui",
+    title: "Number Stepper",
+    description:
+      "WAI-ARIA spinbutton with exact decimal arithmetic, hold-to-accelerate physics, horizontal label scrubbing, and boundary detent feedback.",
+    dependencies: ["motion", "clsx", "tailwind-merge", "lucide-react"],
+    files: [
+      {
+        path: "components/ui/number-stepper.tsx",
+        target: "components/ui/number-stepper.tsx",
+        type: "registry:ui",
+      },
+      {
+        path: "lib/number.ts",
+        target: "lib/number.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "lib/cn.ts",
+        target: "lib/cn.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "lib/motion.ts",
+        target: "lib/motion.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "hooks/use-controllable-state.ts",
+        target: "hooks/use-controllable-state.ts",
+        type: "registry:hook",
+      },
+      {
+        path: "hooks/use-merged-refs.ts",
+        target: "hooks/use-merged-refs.ts",
+        type: "registry:hook",
+      },
+    ],
+  },
 ];

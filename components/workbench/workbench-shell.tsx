@@ -30,7 +30,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
       { label: "Slider Suite", href: "/components/slider" },
       { label: "Date & Time Picker", href: "/components/date-picker" },
       { label: "Combobox & Select", href: "/components/combobox" },
-      { label: "Number Stepper" },
+      { label: "Number Stepper", href: "/components/number-stepper" },
     ],
   },
   {
@@ -64,6 +64,7 @@ const ROUTE_BREADCRUMBS: Record<string, string> = {
   "/components/slider": "Controls / Slider Suite",
   "/components/date-picker": "Controls / Date & Time Picker",
   "/components/combobox": "Controls / Combobox & Select",
+  "/components/number-stepper": "Controls / Number Stepper",
 };
 
 export interface WorkbenchShellProps {

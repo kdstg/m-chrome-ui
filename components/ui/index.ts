@@ -141,3 +141,26 @@ export {
   type ComboboxCreateProps,
   type ComboboxHighlightProps,
 } from "./combobox";
+
+export {
+  NumberStepper,
+  NumberStepperRoot,
+  NumberStepperLabel,
+  NumberStepperGroup,
+  NumberStepperDecrement,
+  NumberStepperIncrement,
+  NumberStepperInput,
+  NumberStepperPrefix,
+  NumberStepperSuffix,
+  type NumberStepperLayout,
+  type NumberStepperSize,
+  type NumberStepperVariant,
+  type NumberStepperSurface,
+  type NumberStepperAccelerationTier,
+  type NumberStepperRootProps,
+  type NumberStepperLabelProps,
+  type NumberStepperGroupProps,
+  type NumberStepperButtonProps,
+  type NumberStepperInputProps,
+  type NumberStepperAffixProps,
+} from "./number-stepper";
