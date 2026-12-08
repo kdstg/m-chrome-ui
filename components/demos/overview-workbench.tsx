@@ -30,6 +30,7 @@ const QUICKSTART_PRIMITIVES = [
   { name: "select", label: "Select" },
   { name: "combobox", label: "Combobox" },
   { name: "number-stepper", label: "Number Stepper" },
+  { name: "command-palette", label: "Command Palette" },
 ] as const;
 
 function buildCliCommand(
@@ -82,7 +83,7 @@ export function OverviewWorkbench({ catalog }: OverviewWorkbenchProps) {
     }
   }, []);
 
-  const liveSuitesCount = 4;
+  const liveSuitesCount = 5;
   const livePrimitivesCount = catalog.items.filter(
     (item) =>
       item.name === "slider" ||
@@ -92,7 +93,8 @@ export function OverviewWorkbench({ catalog }: OverviewWorkbenchProps) {
       item.name === "time-slot-picker" ||
       item.name === "select" ||
       item.name === "combobox" ||
-      item.name === "number-stepper"
+      item.name === "number-stepper" ||
+      item.name === "command-palette"
   ).length;
 
   const tokensCommand = buildCliCommand(pm, originUrl, "tokens");
@@ -377,6 +379,36 @@ export function OverviewWorkbench({ catalog }: OverviewWorkbenchProps) {
                 NumberStepper
               </span>
             </Link>
+
+            <Link
+              href="/components/command-palette"
+              className="group flex flex-col justify-between gap-6 rounded-[var(--ui-radius-card)] bg-[var(--ui-card)] ui-bento-surface p-[var(--ui-card-pad)] transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] hover:-translate-y-0.5 outline-none focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)] md:col-span-2"
+            >
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <h3 className="text-[22px] font-medium leading-[1.3] tracking-[0.06px] text-[var(--ui-fg)]">
+                      Command Palette
+                    </h3>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ui-fg-muted)]">
+                      Overlays
+                    </span>
+                  </div>
+                  <ArrowUpRight
+                    className="h-4 w-4 text-[var(--ui-fg-muted)] transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ui-fg)]"
+                    strokeWidth={1.5}
+                  />
+                </div>
+                <p className="max-w-2xl text-[15px] font-normal leading-[1.55] tracking-[0.06px] text-[var(--ui-fg-muted)]">
+                  Global ⌘K smoked-glass modal and inline command surface with
+                  subsequence fuzzy matching, nested sub-page stacks, milled
+                  shortcut keycaps, and zero-shift scroll locking.
+                </p>
+              </div>
+              <span className="font-mono text-[12px] text-[var(--ui-fg-secondary)]">
+                Command · Command.Dialog
+              </span>
+            </Link>
           </div>
 
           {/* Quiet Up Next Strip */}
@@ -385,7 +417,7 @@ export function OverviewWorkbench({ catalog }: OverviewWorkbenchProps) {
               Up Next
             </span>
             <span className="text-[14px] text-[var(--ui-fg-muted)]">
-              Command Palette · Adaptive Drawer · Data Table
+              Context &amp; Dropdown · Adaptive Drawer · Data Table
             </span>
           </div>
         </section>

@@ -519,4 +519,49 @@ export const registryConfig = [
       },
     ],
   },
+  {
+    name: "command-palette",
+    type: "registry:ui",
+    title: "Command Palette",
+    description:
+      "WAI-ARIA command palette dialog & inline listbox with subsequence fuzzy ranking, nested sub-page stacks, global ⌘K shortcut, and zero-shift scroll lock.",
+    dependencies: ["motion", "clsx", "tailwind-merge", "lucide-react"],
+    files: [
+      {
+        path: "components/ui/command-palette.tsx",
+        target: "components/ui/command-palette.tsx",
+        type: "registry:ui",
+      },
+      {
+        path: "hooks/use-focus-trap.ts",
+        target: "hooks/use-focus-trap.ts",
+        type: "registry:hook",
+      },
+      {
+        path: "lib/fuzzy.ts",
+        target: "lib/fuzzy.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "lib/cn.ts",
+        target: "lib/cn.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "lib/motion.ts",
+        target: "lib/motion.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "hooks/use-controllable-state.ts",
+        target: "hooks/use-controllable-state.ts",
+        type: "registry:hook",
+      },
+      {
+        path: "hooks/use-merged-refs.ts",
+        target: "hooks/use-merged-refs.ts",
+        type: "registry:hook",
+      },
+    ],
+  },
 ];

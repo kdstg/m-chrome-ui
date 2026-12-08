@@ -36,7 +36,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
   {
     group: "Overlays",
     items: [
-      { label: "Command Palette" },
+      { label: "Command Palette", href: "/components/command-palette" },
       { label: "Context & Dropdown" },
       { label: "Adaptive Drawer" },
       { label: "Accordion & Tree" },
@@ -65,6 +65,7 @@ const ROUTE_BREADCRUMBS: Record<string, string> = {
   "/components/date-picker": "Controls / Date & Time Picker",
   "/components/combobox": "Controls / Combobox & Select",
   "/components/number-stepper": "Controls / Number Stepper",
+  "/components/command-palette": "Overlays / Command Palette",
 };
 
 export interface WorkbenchShellProps {
