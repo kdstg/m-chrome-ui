@@ -26,6 +26,9 @@ const SHORT_ITEM_LABELS: Record<string, string> = {
   "date-picker": "Date Picker",
   "time-slot-picker": "Time Slots",
   "date-time-suite": "Full Suite",
+  select: "Select",
+  combobox: "Combobox",
+  "combobox-suite": "Full Suite",
   tokens: "Tokens",
 };
 

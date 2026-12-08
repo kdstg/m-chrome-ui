@@ -339,4 +339,144 @@ export const registryConfig = [
       },
     ],
   },
+  {
+    name: "select",
+    type: "registry:ui",
+    title: "Select",
+    description:
+      "Accessible listbox Select primitive with 500ms typeahead buffering, grouped metadata, stationary-cursor protection, and portal positioning.",
+    dependencies: ["motion", "clsx", "tailwind-merge", "lucide-react"],
+    files: [
+      {
+        path: "components/ui/select.tsx",
+        target: "components/ui/select.tsx",
+        type: "registry:ui",
+      },
+      {
+        path: "lib/cn.ts",
+        target: "lib/cn.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "lib/motion.ts",
+        target: "lib/motion.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "hooks/use-controllable-state.ts",
+        target: "hooks/use-controllable-state.ts",
+        type: "registry:hook",
+      },
+      {
+        path: "hooks/use-merged-refs.ts",
+        target: "hooks/use-merged-refs.ts",
+        type: "registry:hook",
+      },
+      {
+        path: "hooks/use-floating-position.ts",
+        target: "hooks/use-floating-position.ts",
+        type: "registry:hook",
+      },
+    ],
+  },
+  {
+    name: "combobox",
+    type: "registry:ui",
+    title: "Combobox",
+    description:
+      "WAI-ARIA 1.2 single & multi-select Combobox with subsequence fuzzy ranking, character highlighting, creatable tags, and async loading.",
+    dependencies: ["motion", "clsx", "tailwind-merge", "lucide-react"],
+    files: [
+      {
+        path: "components/ui/combobox.tsx",
+        target: "components/ui/combobox.tsx",
+        type: "registry:ui",
+      },
+      {
+        path: "lib/fuzzy.ts",
+        target: "lib/fuzzy.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "lib/cn.ts",
+        target: "lib/cn.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "lib/motion.ts",
+        target: "lib/motion.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "hooks/use-controllable-state.ts",
+        target: "hooks/use-controllable-state.ts",
+        type: "registry:hook",
+      },
+      {
+        path: "hooks/use-merged-refs.ts",
+        target: "hooks/use-merged-refs.ts",
+        type: "registry:hook",
+      },
+      {
+        path: "hooks/use-floating-position.ts",
+        target: "hooks/use-floating-position.ts",
+        type: "registry:hook",
+      },
+    ],
+  },
+  {
+    name: "combobox-suite",
+    type: "registry:ui",
+    title: "Combobox & Select Suite",
+    description:
+      "Complete Select and Combobox primitives with zero-dependency fuzzy matching, floating portal positioning, and M-Chrome UI tokens.",
+    dependencies: ["motion", "clsx", "tailwind-merge", "lucide-react"],
+    files: [
+      {
+        path: "components/ui/select.tsx",
+        target: "components/ui/select.tsx",
+        type: "registry:ui",
+      },
+      {
+        path: "components/ui/combobox.tsx",
+        target: "components/ui/combobox.tsx",
+        type: "registry:ui",
+      },
+      {
+        path: "lib/fuzzy.ts",
+        target: "lib/fuzzy.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "lib/cn.ts",
+        target: "lib/cn.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "lib/motion.ts",
+        target: "lib/motion.ts",
+        type: "registry:lib",
+      },
+      {
+        path: "hooks/use-controllable-state.ts",
+        target: "hooks/use-controllable-state.ts",
+        type: "registry:hook",
+      },
+      {
+        path: "hooks/use-merged-refs.ts",
+        target: "hooks/use-merged-refs.ts",
+        type: "registry:hook",
+      },
+      {
+        path: "hooks/use-floating-position.ts",
+        target: "hooks/use-floating-position.ts",
+        type: "registry:hook",
+      },
+      {
+        path: "styles/tokens.css",
+        target: "styles/tokens.css",
+        type: "registry:file",
+      },
+    ],
+  },
 ];

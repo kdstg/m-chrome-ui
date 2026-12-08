@@ -4,3 +4,7 @@ out/
 .env*.local
 .DS_Store
 *.tsbuildinfo
+exports/
+app/studio/
+scripts/record-reels.mjs
+
