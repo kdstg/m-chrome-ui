@@ -381,22 +381,6 @@ export function ComboboxWorkbench({ registryItems }: ComboboxWorkbenchProps) {
             description="Single focal accent combobox featuring monogram leading badges, descriptions, and fixed-width async loading state."
             code={ACCENT_PICKER_CODE}
             codeFilename="accent-command-picker.tsx"
-            headerAction={
-              <button
-                type="button"
-                onClick={triggerAsyncRefresh}
-                className="inline-flex h-8 items-center gap-1.5 rounded-[100px] bg-[var(--ui-tile)] px-3 text-[12px] font-medium text-[var(--ui-fg-secondary)] transition-colors duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] hover:bg-[var(--ui-tab-active)] hover:text-[var(--ui-fg)] outline-none focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)]"
-              >
-                <RefreshCw
-                  className={cn(
-                    "h-3.5 w-3.5",
-                    isSimulatingAsync && "animate-spin"
-                  )}
-                  strokeWidth={1.5}
-                />
-                <span>Simulate 300ms</span>
-              </button>
-            }
           >
             <div className="flex flex-col gap-4 rounded-[var(--ui-radius-tile)] bg-[var(--ui-tile)] ui-bento-surface p-[var(--ui-tile-pad)]">
               <Combobox.Root
@@ -433,12 +417,28 @@ export function ComboboxWorkbench({ registryItems }: ComboboxWorkbenchProps) {
                 </Combobox.Content>
               </Combobox.Root>
 
-              <p className="text-[13px] text-[var(--ui-fg-muted)] tabular-nums">
-                Selected model:{" "}
-                <span className="font-mono text-[var(--ui-fg-secondary)]">
-                  {selectedModel ?? "none"}
-                </span>
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-[var(--ui-fg-muted)] tabular-nums">
+                <p>
+                  Selected model:{" "}
+                  <span className="font-mono text-[var(--ui-fg-secondary)]">
+                    {selectedModel ?? "none"}
+                  </span>
+                </p>
+                <button
+                  type="button"
+                  onClick={triggerAsyncRefresh}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-[100px] bg-[var(--ui-track)] px-3 text-[12px] font-medium text-[var(--ui-fg-secondary)] transition-colors duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] hover:bg-[var(--ui-tab-active)] hover:text-[var(--ui-fg)] outline-none focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)]"
+                >
+                  <RefreshCw
+                    className={cn(
+                      "h-3.5 w-3.5",
+                      isSimulatingAsync && "animate-spin"
+                    )}
+                    strokeWidth={1.5}
+                  />
+                  <span>Simulate 300ms</span>
+                </button>
+              </div>
             </div>
           </ShowcaseCard>
 

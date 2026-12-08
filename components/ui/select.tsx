@@ -544,9 +544,6 @@ export function SelectContent({
   const ctx = useSelectContext("Select.Content");
   const shouldReduceMotion = useReducedMotion();
   const [mounted, setMounted] = useState(false);
-  const [triggerWidth, setTriggerWidth] = useState<number | undefined>(
-    undefined
-  );
 
   const mergedRef = useMergedRefs(ctx.contentRef, ref);
 
@@ -554,27 +551,15 @@ export function SelectContent({
     setMounted(true);
   }, []);
 
-  useEffect(() => {
-    if (!ctx.open) return;
-    const updateWidth = () => {
-      const rect = ctx.triggerRef.current?.getBoundingClientRect();
-      if (rect) {
-        setTriggerWidth(Math.round(rect.width));
-      }
-    };
-    updateWidth();
-    window.addEventListener("resize", updateWidth);
-    return () => window.removeEventListener("resize", updateWidth);
-  }, [ctx.open, ctx.triggerRef]);
-
-  const { top, left, resolvedSide, isPositioned } = useFloatingPosition({
-    open: ctx.open,
-    anchorRef: ctx.triggerRef,
-    floatingRef: ctx.contentRef,
-    placement,
-    offset: 8,
-    viewportPadding: 12,
-  });
+  const { top, left, resolvedSide, isPositioned, anchorWidth } =
+    useFloatingPosition({
+      open: ctx.open,
+      anchorRef: ctx.triggerRef,
+      floatingRef: ctx.contentRef,
+      placement,
+      offset: 8,
+      viewportPadding: 12,
+    });
 
   // Escape & outside pointer-down dismissal
   useEffect(() => {
@@ -624,7 +609,7 @@ export function SelectContent({
             position: "fixed",
             top,
             left,
-            minWidth: triggerWidth,
+            minWidth: anchorWidth,
             visibility: isPositioned ? "visible" : "hidden",
             ...style,
           }}

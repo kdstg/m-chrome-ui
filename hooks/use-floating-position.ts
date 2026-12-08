@@ -22,11 +22,13 @@ export interface FloatingPositionResult {
   left: number;
   resolvedSide: "top" | "bottom";
   isPositioned: boolean;
+  anchorWidth: number | undefined;
 }
 
 /**
  * Viewport-collision-aware portal positioning hook.
- * Automatically flips top/bottom when clipped and clamps horizontal edges.
+ * Automatically flips top/bottom when clipped, clamps horizontal edges,
+ * and tracks both anchor and floating dimensions via ResizeObserver.
  */
 export function useFloatingPosition({
   open,
@@ -41,6 +43,7 @@ export function useFloatingPosition({
     left: 0,
     resolvedSide: placement.startsWith("top") ? "top" : "bottom",
     isPositioned: false,
+    anchorWidth: undefined,
   });
 
   const updatePosition = useCallback(() => {
@@ -100,6 +103,7 @@ export function useFloatingPosition({
       left,
       resolvedSide,
       isPositioned: true,
+      anchorWidth: Math.round(anchorRect.width),
     });
   }, [anchorRef, floatingRef, placement, offset, viewportPadding]);
 
@@ -123,11 +127,17 @@ export function useFloatingPosition({
     window.addEventListener("resize", handleReposition);
     window.addEventListener("scroll", handleReposition, true);
 
+    const anchor = anchorRef.current;
     const floating = floatingRef.current;
     let resizeObserver: ResizeObserver | null = null;
-    if (floating && typeof ResizeObserver !== "undefined") {
+    if (typeof ResizeObserver !== "undefined") {
       resizeObserver = new ResizeObserver(() => updatePosition());
-      resizeObserver.observe(floating);
+      if (floating) {
+        resizeObserver.observe(floating);
+      }
+      if (anchor && anchor !== floating) {
+        resizeObserver.observe(anchor);
+      }
     }
 
     return () => {
@@ -135,7 +145,7 @@ export function useFloatingPosition({
       window.removeEventListener("scroll", handleReposition, true);
       resizeObserver?.disconnect();
     };
-  }, [open, floatingRef, updatePosition]);
+  }, [open, anchorRef, floatingRef, updatePosition]);
 
   return position;
 }

@@ -529,6 +529,32 @@ export function ComboboxRoot(props: ComboboxRootProps) {
   );
 }
 
+function isComboboxActionNode(node: React.ReactNode): boolean {
+  if (!React.isValidElement<{ "data-slot"?: string }>(node)) return false;
+  if (node.type === ComboboxClear || node.type === ComboboxTrigger) return true;
+  const slot = node.props?.["data-slot"];
+  return slot === "combobox-clear" || slot === "combobox-trigger";
+}
+
+function flattenControlChildren(nodes: React.ReactNode): React.ReactNode[] {
+  const result: React.ReactNode[] = [];
+  React.Children.forEach(nodes, (child) => {
+    if (
+      React.isValidElement<{ children?: React.ReactNode }>(child) &&
+      child.type === React.Fragment
+    ) {
+      result.push(...flattenControlChildren(child.props.children));
+    } else if (
+      child !== null &&
+      child !== undefined &&
+      typeof child !== "boolean"
+    ) {
+      result.push(child);
+    }
+  });
+  return result;
+}
+
 export function ComboboxControl({
   surface = "recessed",
   className,
@@ -544,6 +570,25 @@ export function ComboboxControl({
     surface === "elevated"
       ? "bg-[var(--ui-tile)] ui-bento-surface"
       : "bg-[var(--ui-card)] shadow-[var(--ui-input-shadow)]";
+
+  const leftContent: React.ReactNode[] = [];
+  const rightActions: React.ReactNode[] = [];
+  let hasTrigger = false;
+
+  for (const child of flattenControlChildren(children)) {
+    if (isComboboxActionNode(child)) {
+      if (
+        React.isValidElement<{ "data-slot"?: string }>(child) &&
+        (child.type === ComboboxTrigger ||
+          child.props?.["data-slot"] === "combobox-trigger")
+      ) {
+        hasTrigger = true;
+      }
+      rightActions.push(child);
+    } else {
+      leftContent.push(child);
+    }
+  }
 
   return (
     <div
@@ -563,7 +608,7 @@ export function ComboboxControl({
         }
       }}
       className={cn(
-        "flex min-h-[48px] w-full flex-wrap items-center gap-1.5 px-3 py-1.5",
+        "flex min-h-[48px] w-full items-center justify-between gap-2 px-3 py-1.5",
         "rounded-[var(--ui-radius-control)] border border-transparent",
         surfaceClass,
         "transition-[border-color,box-shadow,background-color] duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)]",
@@ -575,7 +620,21 @@ export function ComboboxControl({
       )}
       {...rest}
     >
-      {children}
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+        {React.Children.toArray(leftContent)}
+      </div>
+      {rightActions.length > 0 || ctx.loading ? (
+        <div className="flex shrink-0 items-center gap-1">
+          {React.Children.toArray(rightActions)}
+          {!hasTrigger && ctx.loading ? (
+            <Loader2
+              aria-hidden="true"
+              className="h-3.5 w-3.5 shrink-0 animate-spin text-[var(--ui-fg-muted)]"
+              strokeWidth={1.75}
+            />
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -763,7 +822,7 @@ export function ComboboxInput({
       }}
       onKeyDown={handleKeyDown}
       className={cn(
-        "min-w-[110px] flex-1 bg-transparent px-1 py-1 text-[14px] font-medium text-[var(--ui-fg)]",
+        "min-w-[120px] flex-1 bg-transparent px-1 py-1 text-[14px] font-medium text-[var(--ui-fg)]",
         "placeholder:font-normal placeholder:text-[var(--ui-fg-muted)] outline-none",
         ctx.disabled && "cursor-not-allowed",
         className
@@ -872,9 +931,6 @@ export function ComboboxContent({
   const ctx = useComboboxContext("Combobox.Content");
   const shouldReduceMotion = useReducedMotion();
   const [mounted, setMounted] = useState(false);
-  const [triggerWidth, setTriggerWidth] = useState<number | undefined>(
-    undefined
-  );
 
   const mergedRef = useMergedRefs(ctx.contentRef, ref);
 
@@ -882,27 +938,15 @@ export function ComboboxContent({
     setMounted(true);
   }, []);
 
-  useEffect(() => {
-    if (!ctx.open) return;
-    const updateWidth = () => {
-      const rect = ctx.controlRef.current?.getBoundingClientRect();
-      if (rect) {
-        setTriggerWidth(Math.round(rect.width));
-      }
-    };
-    updateWidth();
-    window.addEventListener("resize", updateWidth);
-    return () => window.removeEventListener("resize", updateWidth);
-  }, [ctx.open, ctx.controlRef]);
-
-  const { top, left, resolvedSide, isPositioned } = useFloatingPosition({
-    open: ctx.open,
-    anchorRef: ctx.controlRef,
-    floatingRef: ctx.contentRef,
-    placement,
-    offset: 8,
-    viewportPadding: 12,
-  });
+  const { top, left, resolvedSide, isPositioned, anchorWidth } =
+    useFloatingPosition({
+      open: ctx.open,
+      anchorRef: ctx.controlRef,
+      floatingRef: ctx.contentRef,
+      placement,
+      offset: 8,
+      viewportPadding: 12,
+    });
 
   useEffect(() => {
     if (!ctx.open) return;
@@ -940,7 +984,7 @@ export function ComboboxContent({
             position: "fixed",
             top,
             left,
-            minWidth: triggerWidth,
+            minWidth: anchorWidth,
             visibility: isPositioned ? "visible" : "hidden",
             ...style,
           }}
