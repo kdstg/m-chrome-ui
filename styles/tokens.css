@@ -54,6 +54,9 @@
   --ui-danger-tint: rgba(239, 68, 68, 0.12);
   --ui-info: #38bdf8;
   --ui-info-tint: rgba(56, 189, 248, 0.12);
+  --ui-status-positive: #34d399;
+  --ui-status-warning: #fbbf24;
+  --ui-status-danger: #f87171;
 
   /* --- Concentric Radii --- */
   --ui-radius-card: 24px;
@@ -172,6 +175,9 @@
   --ui-danger-tint: rgba(220, 38, 38, 0.1);
   --ui-info: #1d4ed8;
   --ui-info-tint: rgba(29, 78, 216, 0.1);
+  --ui-status-positive: #059669;
+  --ui-status-warning: #d97706;
+  --ui-status-danger: #dc2626;
 
   /* --- Slider & Dial Hardware Tokens (Light) --- */
   --ui-slider-thumb-bg: #ffffff;

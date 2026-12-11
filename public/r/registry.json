@@ -606,6 +606,481 @@
           "type": "registry:hook"
         }
       ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Portal floating menu with safe-triangle diagonal sub-menus, checkboxes, radios, typeahead lookup, and smoked-glass materiality.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "target": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/geometry.ts",
+          "target": "lib/geometry.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "target": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.ts",
+          "target": "lib/motion.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "hooks/use-floating-position.ts",
+          "target": "hooks/use-floating-position.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/use-controllable-state.ts",
+          "target": "hooks/use-controllable-state.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/use-merged-refs.ts",
+          "target": "hooks/use-merged-refs.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Right-click virtual pointer menu with viewport edge flipping, touch long-press, and nested safe-triangle sub-menus.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/context-menu.tsx",
+          "target": "components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "target": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/geometry.ts",
+          "target": "lib/geometry.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "target": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.ts",
+          "target": "lib/motion.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "hooks/use-floating-position.ts",
+          "target": "hooks/use-floating-position.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/use-controllable-state.ts",
+          "target": "hooks/use-controllable-state.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/use-merged-refs.ts",
+          "target": "hooks/use-merged-refs.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "menu-suite",
+      "type": "registry:ui",
+      "title": "Menu Suite (Context & Dropdown)",
+      "description": "Unified DropdownMenu and ContextMenu primitives sharing a safe-triangle sub-menu engine, typeahead, and smoked-glass overlay surfaces.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "target": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/context-menu.tsx",
+          "target": "components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/geometry.ts",
+          "target": "lib/geometry.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "target": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.ts",
+          "target": "lib/motion.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "hooks/use-floating-position.ts",
+          "target": "hooks/use-floating-position.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/use-controllable-state.ts",
+          "target": "hooks/use-controllable-state.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/use-merged-refs.ts",
+          "target": "hooks/use-merged-refs.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Adaptive Drawer",
+      "description": "Adaptive desktop panel / mobile swipeable bottom sheet with multi-detent snap points, velocity dismissal, and nested depth scaling.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/drawer.tsx",
+          "target": "components/ui/drawer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/use-focus-trap.ts",
+          "target": "hooks/use-focus-trap.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/use-controllable-state.ts",
+          "target": "hooks/use-controllable-state.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/use-merged-refs.ts",
+          "target": "hooks/use-merged-refs.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "target": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.ts",
+          "target": "lib/motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Accessible single or multi-expand disclosure panels with GPU height interpolation and roving trigger keyboard control.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/accordion.tsx",
+          "target": "components/ui/accordion.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/use-controllable-state.ts",
+          "target": "hooks/use-controllable-state.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/use-merged-refs.ts",
+          "target": "hooks/use-merged-refs.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "target": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.ts",
+          "target": "lib/motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "WAI-ARIA 1.2 hierarchical explorer with architectural indent guides, full arrow/asterisk keyboard traversal, and async lazy loading.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tree-view.tsx",
+          "target": "components/ui/tree-view.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/use-controllable-state.ts",
+          "target": "hooks/use-controllable-state.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/use-merged-refs.ts",
+          "target": "hooks/use-merged-refs.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "target": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "disclosure-suite",
+      "type": "registry:ui",
+      "title": "Disclosure Suite (Accordion & Tree)",
+      "description": "Complete Accordion and WAI-ARIA TreeView primitives with GPU height reveals, indent guides, and async lazy child loading.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/accordion.tsx",
+          "target": "components/ui/accordion.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/tree-view.tsx",
+          "target": "components/ui/tree-view.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/use-controllable-state.ts",
+          "target": "hooks/use-controllable-state.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/use-merged-refs.ts",
+          "target": "hooks/use-merged-refs.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "target": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.ts",
+          "target": "lib/motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "Generic TypeScript table engine with multi-column Shift+Click sorting, fuzzy filtering, Shift-range selection, expandable rows, and CSV export.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/data-table.tsx",
+          "target": "components/ui/data-table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "target": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/fuzzy.ts",
+          "target": "lib/fuzzy.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/geometry.ts",
+          "target": "lib/geometry.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "target": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.ts",
+          "target": "lib/motion.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "hooks/use-floating-position.ts",
+          "target": "hooks/use-floating-position.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/use-controllable-state.ts",
+          "target": "hooks/use-controllable-state.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/use-merged-refs.ts",
+          "target": "hooks/use-merged-refs.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast Stack",
+      "description": "Zero-provider useSyncExternalStore notification deck with 3D stacked layers, hover fan-out timer pause, swipe dismissal, and promise morphing.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toast.tsx",
+          "target": "components/ui/toast.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/toast-store.ts",
+          "target": "lib/toast-store.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "target": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.ts",
+          "target": "lib/motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline Chart",
+      "description": "Responsive zero-overshoot monotone cubic Hermite SVG sparklines (line, area, bar) with ResizeObserver scaling and scrub crosshair tooltips.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sparkline.tsx",
+          "target": "components/ui/sparkline.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/svg-path.ts",
+          "target": "lib/svg-path.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/cn.ts",
+          "target": "lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/motion.ts",
+          "target": "lib/motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "split-pane",
+      "type": "registry:ui",
+      "title": "Split Pane",
+      "description": "Nested horizontal/vertical multi-panel layout engine with pointer drag tracking, snap-to-collapse, double-click reset, and persistence.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "components/ui/split-pane.tsx",
+          "target": "components/ui/split-pane.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "hooks/use-controllable-state.ts",
+          "target": "hooks/use-controllable-state.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "hooks/use-merged-refs.ts",
+          "target": "hooks/use-merged-refs.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "lib/cn.ts",
+          "target": "lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
     }
   ]
 }

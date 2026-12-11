@@ -37,18 +37,18 @@ const NAV_GROUPS: readonly NavGroup[] = [
     group: "Overlays",
     items: [
       { label: "Command Palette", href: "/components/command-palette" },
-      { label: "Context & Dropdown" },
-      { label: "Adaptive Drawer" },
-      { label: "Accordion & Tree" },
+      { label: "Context & Dropdown", href: "/components/context-dropdown" },
+      { label: "Adaptive Drawer", href: "/components/adaptive-drawer" },
+      { label: "Accordion & Tree", href: "/components/accordion-tree" },
     ],
   },
   {
     group: "Data",
     items: [
-      { label: "Data Table" },
-      { label: "Toast Stack" },
-      { label: "Sparkline Chart" },
-      { label: "Split Pane" },
+      { label: "Data Table", href: "/components/data-table" },
+      { label: "Toast Stack", href: "/components/toast-stack" },
+      { label: "Sparkline Chart", href: "/components/sparkline-chart" },
+      { label: "Split Pane", href: "/components/split-pane" },
     ],
   },
 ];
@@ -66,6 +66,13 @@ const ROUTE_BREADCRUMBS: Record<string, string> = {
   "/components/combobox": "Controls / Combobox & Select",
   "/components/number-stepper": "Controls / Number Stepper",
   "/components/command-palette": "Overlays / Command Palette",
+  "/components/context-dropdown": "Overlays / Context & Dropdown",
+  "/components/adaptive-drawer": "Overlays / Adaptive Drawer",
+  "/components/accordion-tree": "Overlays / Accordion & Tree",
+  "/components/data-table": "Data / Data Table",
+  "/components/toast-stack": "Data / Toast Stack",
+  "/components/sparkline-chart": "Data / Sparkline Chart",
+  "/components/split-pane": "Data / Split Pane",
 };
 
 export interface WorkbenchShellProps {

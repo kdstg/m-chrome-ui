@@ -31,6 +31,17 @@ const SHORT_ITEM_LABELS: Record<string, string> = {
   "combobox-suite": "Full Suite",
   "number-stepper": "Number Stepper",
   "command-palette": "Command Palette",
+  "dropdown-menu": "Dropdown Menu",
+  "context-menu": "Context Menu",
+  "menu-suite": "Full Suite",
+  drawer: "Adaptive Drawer",
+  accordion: "Accordion",
+  "tree-view": "Tree View",
+  "disclosure-suite": "Full Suite",
+  "data-table": "Data Table",
+  toast: "Toast Stack",
+  sparkline: "Sparkline",
+  "split-pane": "Split Pane",
   tokens: "Tokens",
 };
 

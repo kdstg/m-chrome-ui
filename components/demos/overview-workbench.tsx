@@ -23,14 +23,140 @@ const PACKAGE_MANAGERS: readonly PackageManager[] = [
 
 const QUICKSTART_PRIMITIVES = [
   { name: "slider", label: "Slider" },
-  { name: "radial-slider", label: "Radial Slider" },
   { name: "date-picker", label: "Date Picker" },
-  { name: "calendar", label: "Calendar" },
-  { name: "time-slot-picker", label: "Time Slots" },
-  { name: "select", label: "Select" },
   { name: "combobox", label: "Combobox" },
   { name: "number-stepper", label: "Number Stepper" },
   { name: "command-palette", label: "Command Palette" },
+  { name: "context-menu", label: "Context Menu" },
+  { name: "drawer", label: "Drawer" },
+  { name: "tree-view", label: "Tree View" },
+  { name: "data-table", label: "Data Table" },
+  { name: "toast", label: "Toast Stack" },
+  { name: "sparkline", label: "Sparkline" },
+  { name: "split-pane", label: "Split Pane" },
+] as const;
+
+const STANDALONE_PRIMITIVE_NAMES = new Set([
+  "slider",
+  "radial-slider",
+  "calendar",
+  "date-picker",
+  "time-slot-picker",
+  "select",
+  "combobox",
+  "number-stepper",
+  "command-palette",
+  "dropdown-menu",
+  "context-menu",
+  "drawer",
+  "accordion",
+  "tree-view",
+  "data-table",
+  "toast",
+  "sparkline",
+  "split-pane",
+]);
+
+const SUITE_GROUPS = [
+  {
+    category: "Controls",
+    cards: [
+      {
+        title: "Slider Suite",
+        href: "/components/slider",
+        description:
+          "Linear, dual-thumb range, interactive ticks, vertical channels, bidirectional synced inputs, and concentric rotary dials.",
+        exportsLine: "Slider · RadialSlider",
+      },
+      {
+        title: "Date & Time Picker",
+        href: "/components/date-picker",
+        description:
+          "Single and dual-month calendars with press-drag-release ranges, endpoint resizing, blackout guards, portal popovers, and time-slot grids.",
+        exportsLine: "Calendar · DatePicker · TimeSlotPicker",
+      },
+      {
+        title: "Combobox & Select",
+        href: "/components/combobox",
+        description:
+          "Typeahead listboxes and searchable single or multi-select comboboxes with subsequence fuzzy ranking, milled chips, and inline creation.",
+        exportsLine: "Select · Combobox",
+      },
+      {
+        title: "Number Stepper",
+        href: "/components/number-stepper",
+        description:
+          "Exact-decimal spinbuttons with hold-to-accelerate physics, horizontal label scrubbing, wheel tuning, and boundary detent feedback.",
+        exportsLine: "NumberStepper",
+      },
+    ],
+  },
+  {
+    category: "Overlays",
+    cards: [
+      {
+        title: "Command Palette",
+        href: "/components/command-palette",
+        description:
+          "Global ⌘K smoked-glass modal and inline command surface with subsequence fuzzy matching, nested sub-page stacks, and zero-shift scroll lock.",
+        exportsLine: "Command · Command.Dialog",
+      },
+      {
+        title: "Context & Dropdown",
+        href: "/components/context-dropdown",
+        description:
+          "Shared menu engine with safe-triangle sub-menu aim cones, multi-toggle checkboxes, radio groups, and viewport edge flipping.",
+        exportsLine: "DropdownMenu · ContextMenu",
+      },
+      {
+        title: "Adaptive Drawer",
+        href: "/components/adaptive-drawer",
+        description:
+          "Responsive edge-docked panel that morphs automatically into a multi-detent swipeable mobile sheet with nested stacking.",
+        exportsLine: "Drawer · AdaptiveDrawer",
+      },
+      {
+        title: "Accordion & Tree",
+        href: "/components/accordion-tree",
+        description:
+          "Separated and flush disclosure panels paired with a WAI-ARIA 1.2 hierarchical explorer featuring indent guides and lazy async loading.",
+        exportsLine: "Accordion · TreeView",
+      },
+    ],
+  },
+  {
+    category: "Data",
+    cards: [
+      {
+        title: "Data Table",
+        href: "/components/data-table",
+        description:
+          "Generic TypeScript ledger supporting multi-column Shift+Click sorting, fuzzy search, Shift-range checkboxes, expandable rows, and CSV export.",
+        exportsLine: "DataTable",
+      },
+      {
+        title: "Toast Stack",
+        href: "/components/toast-stack",
+        description:
+          "External store notification deck featuring 3D collapsed layering, hover fan-out pause, swipe dismissal, and in-place promise morphing.",
+        exportsLine: "Toaster · toast · useToasts",
+      },
+      {
+        title: "Sparkline Chart",
+        href: "/components/sparkline-chart",
+        description:
+          "Zero-overshoot Fritsch–Carlson monotone cubic Hermite SVG micro-charts (line, area, bar) with interactive pointer & keyboard crosshairs.",
+        exportsLine: "Sparkline",
+      },
+      {
+        title: "Split Pane",
+        href: "/components/split-pane",
+        description:
+          "Nested horizontal and vertical multi-panel layout engine with pointer drag tracking, snap-to-collapse, double-click reset, and storage persistence.",
+        exportsLine: "SplitPane",
+      },
+    ],
+  },
 ] as const;
 
 function buildCliCommand(
@@ -83,18 +209,9 @@ export function OverviewWorkbench({ catalog }: OverviewWorkbenchProps) {
     }
   }, []);
 
-  const liveSuitesCount = 5;
-  const livePrimitivesCount = catalog.items.filter(
-    (item) =>
-      item.name === "slider" ||
-      item.name === "radial-slider" ||
-      item.name === "calendar" ||
-      item.name === "date-picker" ||
-      item.name === "time-slot-picker" ||
-      item.name === "select" ||
-      item.name === "combobox" ||
-      item.name === "number-stepper" ||
-      item.name === "command-palette"
+  const liveSuitesCount = 12;
+  const livePrimitivesCount = catalog.items.filter((item) =>
+    STANDALONE_PRIMITIVE_NAMES.has(item.name)
   ).length;
 
   const tokensCommand = buildCliCommand(pm, originUrl, "tokens");
@@ -269,7 +386,7 @@ export function OverviewWorkbench({ catalog }: OverviewWorkbenchProps) {
         {/* Section 3: Live Component Library */}
         <section
           aria-label="Available primitives"
-          className="flex flex-col gap-5"
+          className="flex flex-col gap-8"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-3 px-1">
             <h2 className="text-[24px] font-medium leading-[1.3] tracking-[0.06px] text-[var(--ui-fg)]">
@@ -280,146 +397,46 @@ export function OverviewWorkbench({ catalog }: OverviewWorkbenchProps) {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-[var(--ui-grid-gap)] md:grid-cols-2">
-            <Link
-              href="/components/slider"
-              className="group flex flex-col justify-between gap-6 rounded-[var(--ui-radius-card)] bg-[var(--ui-card)] ui-bento-surface p-[var(--ui-card-pad)] transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] hover:-translate-y-0.5 outline-none focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)]"
-            >
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-[22px] font-medium leading-[1.3] tracking-[0.06px] text-[var(--ui-fg)]">
-                    Slider Suite
-                  </h3>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-[var(--ui-fg-muted)] transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ui-fg)]"
-                    strokeWidth={1.5}
-                  />
-                </div>
-                <p className="text-[15px] font-normal leading-[1.55] tracking-[0.06px] text-[var(--ui-fg-muted)]">
-                  Linear, dual-thumb range, interactive ticks, vertical channels,
-                  bidirectional synced inputs, and concentric rotary dials.
-                </p>
+          {SUITE_GROUPS.map((group) => (
+            <div key={group.category} className="flex flex-col gap-4">
+              <div className="flex items-center justify-between px-1">
+                <h3 className="text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--ui-fg-muted)]">
+                  {group.category}
+                </h3>
+                <span className="font-mono text-[11px] text-[var(--ui-fg-muted)] tabular-nums">
+                  {group.cards.length} suites
+                </span>
               </div>
-              <span className="font-mono text-[12px] text-[var(--ui-fg-secondary)]">
-                Slider · RadialSlider
-              </span>
-            </Link>
 
-            <Link
-              href="/components/date-picker"
-              className="group flex flex-col justify-between gap-6 rounded-[var(--ui-radius-card)] bg-[var(--ui-card)] ui-bento-surface p-[var(--ui-card-pad)] transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] hover:-translate-y-0.5 outline-none focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)]"
-            >
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-[22px] font-medium leading-[1.3] tracking-[0.06px] text-[var(--ui-fg)]">
-                    Date &amp; Time Picker
-                  </h3>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-[var(--ui-fg-muted)] transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ui-fg)]"
-                    strokeWidth={1.5}
-                  />
-                </div>
-                <p className="text-[15px] font-normal leading-[1.55] tracking-[0.06px] text-[var(--ui-fg-muted)]">
-                  Single and dual-month calendars with press-drag-release
-                  ranges, endpoint resizing, blackout guards, portal popovers,
-                  and time-slot grids.
-                </p>
-              </div>
-              <span className="font-mono text-[12px] text-[var(--ui-fg-secondary)]">
-                Calendar · DatePicker · TimeSlotPicker
-              </span>
-            </Link>
-
-            <Link
-              href="/components/combobox"
-              className="group flex flex-col justify-between gap-6 rounded-[var(--ui-radius-card)] bg-[var(--ui-card)] ui-bento-surface p-[var(--ui-card-pad)] transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] hover:-translate-y-0.5 outline-none focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)]"
-            >
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-[22px] font-medium leading-[1.3] tracking-[0.06px] text-[var(--ui-fg)]">
-                    Combobox &amp; Select
-                  </h3>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-[var(--ui-fg-muted)] transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ui-fg)]"
-                    strokeWidth={1.5}
-                  />
-                </div>
-                <p className="text-[15px] font-normal leading-[1.55] tracking-[0.06px] text-[var(--ui-fg-muted)]">
-                  Typeahead listboxes and searchable single or multi-select
-                  comboboxes with subsequence fuzzy ranking, milled chips, and
-                  inline creation.
-                </p>
-              </div>
-              <span className="font-mono text-[12px] text-[var(--ui-fg-secondary)]">
-                Select · Combobox
-              </span>
-            </Link>
-
-            <Link
-              href="/components/number-stepper"
-              className="group flex flex-col justify-between gap-6 rounded-[var(--ui-radius-card)] bg-[var(--ui-card)] ui-bento-surface p-[var(--ui-card-pad)] transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] hover:-translate-y-0.5 outline-none focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)]"
-            >
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-[22px] font-medium leading-[1.3] tracking-[0.06px] text-[var(--ui-fg)]">
-                    Number Stepper
-                  </h3>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-[var(--ui-fg-muted)] transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ui-fg)]"
-                    strokeWidth={1.5}
-                  />
-                </div>
-                <p className="text-[15px] font-normal leading-[1.55] tracking-[0.06px] text-[var(--ui-fg-muted)]">
-                  Exact-decimal spinbuttons with hold-to-accelerate physics,
-                  horizontal label scrubbing, wheel tuning, and boundary detent
-                  feedback.
-                </p>
-              </div>
-              <span className="font-mono text-[12px] text-[var(--ui-fg-secondary)]">
-                NumberStepper
-              </span>
-            </Link>
-
-            <Link
-              href="/components/command-palette"
-              className="group flex flex-col justify-between gap-6 rounded-[var(--ui-radius-card)] bg-[var(--ui-card)] ui-bento-surface p-[var(--ui-card-pad)] transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] hover:-translate-y-0.5 outline-none focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)] md:col-span-2"
-            >
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <h3 className="text-[22px] font-medium leading-[1.3] tracking-[0.06px] text-[var(--ui-fg)]">
-                      Command Palette
-                    </h3>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--ui-fg-muted)]">
-                      Overlays
+              <div className="grid grid-cols-1 gap-[var(--ui-grid-gap)] md:grid-cols-2">
+                {group.cards.map((card) => (
+                  <Link
+                    key={card.href}
+                    href={card.href}
+                    className="group flex flex-col justify-between gap-6 rounded-[var(--ui-radius-card)] bg-[var(--ui-card)] ui-bento-surface p-[var(--ui-card-pad)] transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] hover:-translate-y-0.5 outline-none focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)]"
+                  >
+                    <div className="flex flex-col gap-2">
+                      <div className="flex items-center justify-between gap-3">
+                        <h4 className="text-[22px] font-medium leading-[1.3] tracking-[0.06px] text-[var(--ui-fg)]">
+                          {card.title}
+                        </h4>
+                        <ArrowUpRight
+                          className="h-4 w-4 text-[var(--ui-fg-muted)] transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ui-fg)]"
+                          strokeWidth={1.5}
+                        />
+                      </div>
+                      <p className="text-[15px] font-normal leading-[1.55] tracking-[0.06px] text-[var(--ui-fg-muted)]">
+                        {card.description}
+                      </p>
+                    </div>
+                    <span className="font-mono text-[12px] text-[var(--ui-fg-secondary)]">
+                      {card.exportsLine}
                     </span>
-                  </div>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-[var(--ui-fg-muted)] transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ui-fg)]"
-                    strokeWidth={1.5}
-                  />
-                </div>
-                <p className="max-w-2xl text-[15px] font-normal leading-[1.55] tracking-[0.06px] text-[var(--ui-fg-muted)]">
-                  Global ⌘K smoked-glass modal and inline command surface with
-                  subsequence fuzzy matching, nested sub-page stacks, milled
-                  shortcut keycaps, and zero-shift scroll locking.
-                </p>
+                  </Link>
+                ))}
               </div>
-              <span className="font-mono text-[12px] text-[var(--ui-fg-secondary)]">
-                Command · Command.Dialog
-              </span>
-            </Link>
-          </div>
-
-          {/* Quiet Up Next Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--ui-radius-tile)] bg-[var(--ui-card)] ui-bento-surface p-6">
-            <span className="text-[13px] font-medium text-[var(--ui-fg-secondary)]">
-              Up Next
-            </span>
-            <span className="text-[14px] text-[var(--ui-fg-muted)]">
-              Context &amp; Dropdown · Adaptive Drawer · Data Table
-            </span>
-          </div>
+            </div>
+          ))}
         </section>
 
         {/* Section 4: 60-Second Quickstart Bento Card */}
