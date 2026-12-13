@@ -615,9 +615,9 @@ export function ComboboxControl({
         "rounded-[var(--ui-radius-control)] border border-transparent",
         surfaceClass,
         "transition-[border-color,box-shadow,background-color] duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)]",
-        "focus-within:border-[var(--ui-focus-ring)] focus-within:shadow-[0_0_0_3px_var(--ui-accent-tint)]",
+        "focus-within:border-[var(--ui-accent)] focus-within:shadow-[0_0_0_3px_var(--ui-accent-soft)]",
         ctx.open &&
-          "border-[var(--ui-focus-ring)] shadow-[0_0_0_3px_var(--ui-accent-tint)]",
+          "border-[var(--ui-accent)] shadow-[0_0_0_3px_var(--ui-accent-soft)]",
         ctx.disabled ? "opacity-50 cursor-not-allowed" : "cursor-text",
         className
       )}
@@ -1237,11 +1237,7 @@ export function ComboboxItem({
     return null;
   }
 
-  const highlightBg = isHighlighted
-    ? ctx.variant === "accent" && isSelected
-      ? "bg-[var(--ui-accent-tint)]"
-      : "bg-[var(--ui-tile)]"
-    : "";
+  const highlightBg = isHighlighted ? "bg-[var(--ui-tile)]" : "";
 
   return (
     <ComboboxItemContext.Provider value={itemContextValue}>
@@ -1278,7 +1274,7 @@ export function ComboboxItem({
           ctx.selectOption(value);
         }}
         className={cn(
-          "flex items-center justify-between gap-3 rounded-[12px] px-3 py-2",
+          "relative flex items-center justify-between gap-3 rounded-[12px] px-3 py-2",
           "transition-colors duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] select-none",
           disabled ? "opacity-40 cursor-not-allowed" : "cursor-pointer",
           highlightBg,
@@ -1286,6 +1282,12 @@ export function ComboboxItem({
         )}
         {...rest}
       >
+        {isHighlighted ? (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-1.5 left-0.5 w-[2px] rounded-full bg-[var(--ui-accent)]"
+          />
+        ) : null}
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           {leading ? <span className="shrink-0">{leading}</span> : null}
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -1317,12 +1319,7 @@ export function ComboboxItem({
           <span className="flex h-3.5 w-3.5 items-center justify-center">
             {isSelected ? (
               <Check
-                className={cn(
-                  "h-3.5 w-3.5",
-                  ctx.variant === "accent"
-                    ? "text-[var(--ui-accent-active)]"
-                    : "text-[var(--ui-fg)]"
-                )}
+                className="h-3.5 w-3.5 text-[var(--ui-accent)]"
                 strokeWidth={1.75}
               />
             ) : null}
@@ -1412,14 +1409,20 @@ export function ComboboxCreate({
         }
       }}
       className={cn(
-        "mt-0.5 flex cursor-pointer items-center gap-2 rounded-[12px] border-t border-[var(--ui-hairline)] px-3 py-2 text-[14px] font-medium text-[var(--ui-fg)]",
+        "relative mt-0.5 flex cursor-pointer items-center gap-2 rounded-[12px] border-t border-[var(--ui-hairline)] px-3 py-2 text-[14px] font-medium text-[var(--ui-fg)]",
         "transition-colors duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] select-none",
         isHighlighted && "bg-[var(--ui-tile)]",
         className
       )}
       {...rest}
     >
-      <Plus className="h-3.5 w-3.5 text-[var(--ui-fg-muted)]" strokeWidth={1.75} />
+      {isHighlighted ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-1.5 left-0.5 w-[2px] rounded-full bg-[var(--ui-accent)]"
+        />
+      ) : null}
+      <Plus className="h-3.5 w-3.5 text-[var(--ui-accent)]" strokeWidth={1.75} />
       <span>Create &ldquo;{ctx.query.trim()}&rdquo;</span>
     </div>
   );

@@ -713,19 +713,33 @@ export function DrawerHandle({
 }: DrawerHandleProps) {
   const ctx = useDrawerContext("Drawer.Handle");
   const isBottom = ctx.resolvedSide === "bottom";
+  const [isDragging, setIsDragging] = useState(false);
+
+  useEffect(() => {
+    if (!isDragging) return;
+    const stop = () => setIsDragging(false);
+    window.addEventListener("pointerup", stop);
+    window.addEventListener("pointercancel", stop);
+    return () => {
+      window.removeEventListener("pointerup", stop);
+      window.removeEventListener("pointercancel", stop);
+    };
+  }, [isDragging]);
 
   return (
     <div
       ref={ref}
       data-slot="drawer-handle"
+      data-dragging={isDragging ? "true" : undefined}
       onPointerDown={(e) => {
         onPointerDown?.(e);
         if (!e.defaultPrevented) {
+          setIsDragging(true);
           ctx.beginDragFromHandle(e);
         }
       }}
       className={cn(
-        "flex w-full shrink-0 touch-none items-center justify-center pt-3 pb-2 select-none",
+        "group/handle flex w-full shrink-0 touch-none items-center justify-center pt-3 pb-2 select-none",
         isBottom ? "cursor-grab active:cursor-grabbing" : "cursor-grab active:cursor-grabbing",
         className
       )}
@@ -735,9 +749,9 @@ export function DrawerHandle({
         aria-hidden="true"
         className={cn(
           "h-1.5 w-11 rounded-full transition-colors duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)]",
-          ctx.variant === "accent"
-            ? "bg-[var(--ui-accent-border)]"
-            : "bg-[var(--ui-hairline-strong)]"
+          isDragging
+            ? "bg-[var(--ui-accent)]"
+            : "bg-[var(--ui-hairline-strong)] group-hover/handle:bg-[var(--ui-accent)]"
         )}
       />
     </div>

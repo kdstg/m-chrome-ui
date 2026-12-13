@@ -647,9 +647,7 @@ export function NumberStepperLabel({
           ? cn(
               "cursor-ew-resize",
               ctx.isScrubbing
-                ? ctx.variant === "accent"
-                  ? "text-[var(--ui-accent)]"
-                  : "text-[var(--ui-fg)]"
+                ? "text-[var(--ui-accent)]"
                 : "text-[var(--ui-fg-secondary)] hover:text-[var(--ui-fg)]"
             )
           : "text-[var(--ui-fg-secondary)]",
@@ -664,9 +662,7 @@ export function NumberStepperLabel({
           className={cn(
             "h-3.5 w-3.5 shrink-0 transition-opacity duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)]",
             ctx.isScrubbing
-              ? ctx.variant === "accent"
-                ? "opacity-100 text-[var(--ui-accent)]"
-                : "opacity-100 text-[var(--ui-fg)]"
+              ? "opacity-100 text-[var(--ui-accent)]"
               : "opacity-55 text-[var(--ui-fg-muted)] group-hover/label:opacity-100"
           )}
           strokeWidth={1.5}
@@ -768,11 +764,9 @@ export function NumberStepperGroup({
         GROUP_SIZE_CLASS[ctx.size],
         surfaceClass,
         "transition-[border-color,box-shadow,background-color] duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)]",
-        "focus-within:border-[var(--ui-focus-ring)] focus-within:shadow-[0_0_0_3px_var(--ui-accent-tint)]",
+        "focus-within:border-[var(--ui-accent)] focus-within:shadow-[0_0_0_3px_var(--ui-accent-soft)]",
         ctx.isScrubbing &&
-          (ctx.variant === "accent"
-            ? "border-[var(--ui-accent)] shadow-[0_0_0_3px_var(--ui-accent-tint)]"
-            : "border-[var(--ui-hairline-strong)]"),
+          "border-[var(--ui-accent)] shadow-[0_0_0_3px_var(--ui-accent-soft)]",
         ctx.disabled && "opacity-50 cursor-not-allowed",
         className
       )}
@@ -1009,13 +1003,9 @@ export function NumberStepperDecrement({
           ? "text-[var(--ui-fg-disabled)] hover:bg-[var(--ui-track)]"
           : cn(
               "text-[var(--ui-fg-secondary)] hover:bg-[var(--ui-tile)] hover:text-[var(--ui-fg)]",
-              ctx.variant === "accent"
-                ? isPressed
-                  ? "bg-[var(--ui-accent-tint)] text-[var(--ui-accent)]"
-                  : "active:bg-[var(--ui-accent-tint)] active:text-[var(--ui-accent)]"
-                : isPressed
-                ? "bg-[var(--ui-track)] text-[var(--ui-fg)]"
-                : "active:bg-[var(--ui-track)]"
+              isPressed
+                ? "bg-[var(--ui-accent-subtle)] text-[var(--ui-accent)] shadow-[inset_0_0_0_1px_var(--ui-accent)]"
+                : "active:bg-[var(--ui-accent-subtle)] active:text-[var(--ui-accent)]"
             ),
         className
       )}
@@ -1084,13 +1074,9 @@ export function NumberStepperIncrement({
           ? "text-[var(--ui-fg-disabled)] hover:bg-[var(--ui-track)]"
           : cn(
               "text-[var(--ui-fg-secondary)] hover:bg-[var(--ui-tile)] hover:text-[var(--ui-fg)]",
-              ctx.variant === "accent"
-                ? isPressed
-                  ? "bg-[var(--ui-accent-tint)] text-[var(--ui-accent)]"
-                  : "active:bg-[var(--ui-accent-tint)] active:text-[var(--ui-accent)]"
-                : isPressed
-                ? "bg-[var(--ui-track)] text-[var(--ui-fg)]"
-                : "active:bg-[var(--ui-track)]"
+              isPressed
+                ? "bg-[var(--ui-accent-subtle)] text-[var(--ui-accent)] shadow-[inset_0_0_0_1px_var(--ui-accent)]"
+                : "active:bg-[var(--ui-accent-subtle)] active:text-[var(--ui-accent)]"
             ),
         className
       )}

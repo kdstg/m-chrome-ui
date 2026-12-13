@@ -996,9 +996,7 @@ export function MenuCheckboxItem({
         className={cn(
           "flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] border transition-colors",
           checked
-            ? rootCtx.variant === "accent"
-              ? "border-[var(--ui-accent-active)] bg-[var(--ui-accent-active)] text-[var(--ui-accent-fg)]"
-              : "border-[var(--ui-cta-bg)] bg-[var(--ui-cta-bg)] text-[var(--ui-cta-fg)]"
+            ? "border-[var(--ui-accent)] bg-[var(--ui-accent)] text-[var(--ui-accent-fg)]"
             : "border-[var(--ui-hairline-strong)] bg-transparent text-transparent"
         )}
       >
@@ -1135,21 +1133,12 @@ export function MenuRadioItem({
         className={cn(
           "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors",
           checked
-            ? rootCtx.variant === "accent"
-              ? "border-[var(--ui-accent-active)]"
-              : "border-[var(--ui-fg)]"
+            ? "border-[var(--ui-accent)]"
             : "border-[var(--ui-hairline-strong)]"
         )}
       >
         {checked ? (
-          <span
-            className={cn(
-              "h-1.5 w-1.5 rounded-full",
-              rootCtx.variant === "accent"
-                ? "bg-[var(--ui-accent-active)]"
-                : "bg-[var(--ui-fg)]"
-            )}
-          />
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--ui-accent)]" />
         ) : null}
       </span>
       <span className="min-w-0 flex-1 truncate">{children}</span>
@@ -1300,7 +1289,12 @@ export function MenuSubTrigger({
       <span className="min-w-0 flex-1 truncate">{children}</span>
       <ChevronRight
         aria-hidden="true"
-        className="ml-auto h-3.5 w-3.5 shrink-0 text-[var(--ui-fg-muted)]"
+        className={cn(
+          "ml-auto h-3.5 w-3.5 shrink-0 transition-colors duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)]",
+          subCtx.open
+            ? "text-[var(--ui-accent)]"
+            : "text-[var(--ui-fg-muted)]"
+        )}
         strokeWidth={1.6}
       />
     </div>

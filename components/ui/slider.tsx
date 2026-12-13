@@ -744,9 +744,7 @@ export function SliderRange({
       className={cn(
         "absolute rounded-[var(--ui-radius-pill)]",
         ctx.orientation === "horizontal" ? "inset-y-0" : "inset-x-0",
-        ctx.variant === "accent"
-          ? "bg-[var(--ui-accent-active)]"
-          : "bg-[var(--ui-cta-bg)]",
+        "bg-[var(--ui-accent)]",
         ctx.isDragging
           ? "transition-none"
           : "transition-[left,right,top,bottom,width,height] duration-[var(--ui-dur-base)] ease-[var(--ui-ease)]",
@@ -919,9 +917,11 @@ export function SliderThumb({
           animate={{ scale: targetScale }}
           transition={UI_TRANSITION.fast}
           className={cn(
-            "block size-5 rounded-full",
+            "block size-5 rounded-full transition-shadow duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)]",
             "bg-[var(--ui-slider-thumb-bg)]",
-            "shadow-[var(--ui-slider-thumb-shadow)]",
+            isThisDragging || isFocused
+              ? "shadow-[var(--ui-slider-thumb-shadow),inset_0_0_0_2px_var(--ui-accent)]"
+              : "shadow-[var(--ui-slider-thumb-shadow)]",
             "group-focus-visible/thumb:shadow-[0_0_0_2px_var(--ui-tile),0_0_0_4px_var(--ui-focus-ring)]"
           )}
         />

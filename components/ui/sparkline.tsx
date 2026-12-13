@@ -190,6 +190,7 @@ export function Sparkline({
 
   const strokeColor =
     variant === "accent" ? "var(--ui-accent)" : "var(--ui-fg)";
+  const activeSignalColor = "var(--ui-accent)";
 
   const activePoint =
     activeIndex !== null ? scaled.points[activeIndex] ?? null : null;
@@ -207,10 +208,40 @@ export function Sparkline({
   const slotW = values.length > 0 ? plotW / values.length : plotW;
   const barW = Math.max(3, Math.min(18, slotW * 0.62));
 
-  // Clamp tooltip inside horizontal container edges
-  const tooltipLeft = activePoint
-    ? Math.min(Math.max(activePoint.x, 44), Math.max(44, width - 44))
-    : 0;
+  // Smart horizontal + vertical placement strictly inside chart bounds (zero header collisions)
+  const resolvedAnchorX =
+    type === "bar" && activeIndex !== null
+      ? padding.left + (activeIndex + 0.5) * slotW
+      : activePoint?.x ?? 0;
+
+  const tooltipAlignStyle: React.CSSProperties = activePoint
+    ? (() => {
+        const flipBelow = activePoint.y < height * 0.45;
+        const clampedTop = flipBelow
+          ? Math.min(Math.max(4, height - 26), activePoint.y + 10)
+          : Math.max(4, activePoint.y - 30);
+
+        if (resolvedAnchorX > width * 0.68) {
+          return {
+            left: Math.max(4, Math.min(resolvedAnchorX - 10, width - 4)),
+            top: clampedTop,
+            transform: "translateX(-100%)",
+          };
+        }
+        if (resolvedAnchorX < width * 0.24) {
+          return {
+            left: Math.max(4, resolvedAnchorX + 10),
+            top: clampedTop,
+            transform: "translateX(0%)",
+          };
+        }
+        return {
+          left: Math.min(Math.max(48, resolvedAnchorX), Math.max(48, width - 48)),
+          top: clampedTop,
+          transform: "translateX(-50%)",
+        };
+      })()
+    : {};
 
   return (
     <div
@@ -349,7 +380,7 @@ export function Sparkline({
                   width={barW}
                   height={barH}
                   rx={Math.min(3, barW / 2)}
-                  fill={strokeColor}
+                  fill={isBarActive ? activeSignalColor : strokeColor}
                   fillOpacity={
                     activeIndex === null
                       ? idx === values.length - 1
@@ -417,53 +448,54 @@ export function Sparkline({
             />
             <circle
               cx={activePoint.x}
+              cy={padding.top - 2}
+              r={1.75}
+              fill={activeSignalColor}
+            />
+            <circle
+              cx={activePoint.x}
               cy={activePoint.y}
               r={6}
-              fill={strokeColor}
-              fillOpacity={0.18}
+              fill={activeSignalColor}
+              fillOpacity={0.22}
             />
             <circle
               cx={activePoint.x}
               cy={activePoint.y}
               r={3}
-              fill={strokeColor}
+              fill={activeSignalColor}
               stroke="var(--ui-card)"
               strokeWidth={1.5}
             />
           </g>
         ) : activePoint && type === "bar" && activeIndex !== null ? (
-          <line
-            pointerEvents="none"
-            x1={padding.left + (activeIndex + 0.5) * slotW}
-            y1={padding.top - 2}
-            x2={padding.left + (activeIndex + 0.5) * slotW}
-            y2={height - padding.bottom}
-            stroke="var(--ui-hairline-strong)"
-            strokeWidth={1}
-            strokeDasharray="2 2"
-          />
+          <g pointerEvents="none">
+            <line
+              x1={padding.left + (activeIndex + 0.5) * slotW}
+              y1={padding.top - 2}
+              x2={padding.left + (activeIndex + 0.5) * slotW}
+              y2={height - padding.bottom}
+              stroke="var(--ui-hairline-strong)"
+              strokeWidth={1}
+              strokeDasharray="2 2"
+            />
+            <circle
+              cx={padding.left + (activeIndex + 0.5) * slotW}
+              cy={padding.top - 2}
+              r={2}
+              fill={activeSignalColor}
+            />
+          </g>
         ) : null}
       </svg>
 
-      {/* Clamped Floating Scrub Pill Tooltip */}
+      {/* Bounds-Clamped Floating Scrub Pill Tooltip */}
       {showTooltip && activePoint && activeValue !== null ? (
         <div
           pointer-events-none="true"
           data-slot="sparkline-tooltip"
-          style={{
-            left:
-              type === "bar" && activeIndex !== null
-                ? Math.min(
-                    Math.max(
-                      padding.left + (activeIndex + 0.5) * slotW,
-                      44
-                    ),
-                    Math.max(44, width - 44)
-                  )
-                : tooltipLeft,
-            top: -8,
-          }}
-          className="ui-overlay-surface pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-[10px] px-2 py-1 font-mono text-[11px] font-medium text-[var(--ui-fg)] tabular-nums"
+          style={tooltipAlignStyle}
+          className="ui-overlay-surface pointer-events-none absolute z-20 whitespace-nowrap rounded-[10px] px-2 py-1 font-mono text-[11px] font-medium text-[var(--ui-fg)] tabular-nums"
         >
           <span>{formatValue ? formatValue(activeValue) : activeValue}</span>
           {activeLabel ? (

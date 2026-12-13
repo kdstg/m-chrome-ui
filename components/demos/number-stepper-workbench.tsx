@@ -292,7 +292,13 @@ export function NumberStepperWorkbench({
                     ·
                   </span>
                   Velocity:{" "}
-                  <span className="font-mono text-[var(--ui-fg-secondary)]">
+                  <span
+                    className={
+                      activeTier > 0
+                        ? "font-mono text-[var(--ui-accent)]"
+                        : "font-mono text-[var(--ui-fg-secondary)]"
+                    }
+                  >
                     {TIER_LABELS[activeTier]}
                   </span>
                 </span>

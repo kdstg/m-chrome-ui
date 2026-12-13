@@ -321,17 +321,17 @@ export function AccordionTrigger({
       )}
       {...rest}
     >
-      {ctx.variant === "accent" && item.isOpen ? (
+      {item.isOpen ? (
         <span
           aria-hidden="true"
-          className="absolute bottom-2.5 left-1 top-2.5 w-[2.5px] rounded-full bg-[var(--ui-accent)]"
+          className="absolute bottom-2.5 left-1 top-2.5 w-[2px] rounded-full bg-[var(--ui-accent)]"
         />
       ) : null}
 
       <span
         className={cn(
           "flex min-w-0 flex-1 items-center gap-2.5",
-          ctx.variant === "accent" && item.isOpen && "pl-1.5"
+          item.isOpen && "pl-1.5"
         )}
       >
         {icon ? (
@@ -358,7 +358,7 @@ export function AccordionTrigger({
           aria-hidden="true"
           className={cn(
             "h-4 w-4 text-[var(--ui-fg-muted)] transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)]",
-            item.isOpen && "rotate-180 text-[var(--ui-fg)]"
+            item.isOpen && "rotate-180 text-[var(--ui-accent)]"
           )}
           strokeWidth={1.6}
         />

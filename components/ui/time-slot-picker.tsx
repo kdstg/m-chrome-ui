@@ -384,8 +384,8 @@ export function TimeSlotPickerSlot({
 
   const selectedClass =
     ctx.variant === "accent"
-      ? "bg-[var(--ui-accent-active)] text-[var(--ui-accent-fg)]"
-      : "bg-[var(--ui-cta-bg)] text-[var(--ui-cta-fg)]";
+      ? "bg-[var(--ui-accent)] text-[var(--ui-accent-fg)] border-[var(--ui-accent)]"
+      : "bg-[color-mix(in_srgb,var(--ui-accent)_10%,var(--ui-card))] text-[var(--ui-fg)] border-[var(--ui-accent)]";
 
   return (
     <button
@@ -407,9 +407,9 @@ export function TimeSlotPickerSlot({
       }}
       onKeyDown={handleKeyDown}
       className={cn(
-        "flex h-[40px] items-center justify-center rounded-[12px] px-3",
+        "flex h-[40px] items-center justify-center gap-1.5 rounded-[12px] border border-transparent px-3",
         "font-mono text-[13px] font-medium tabular-nums whitespace-nowrap",
-        "transition-[background-color,color,transform] duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] outline-none",
+        "transition-[background-color,border-color,color,transform] duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] outline-none",
         "focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)]",
         isSlotDisabled
           ? "bg-[var(--ui-card)] text-[var(--ui-fg-disabled)] opacity-35 line-through cursor-not-allowed"
@@ -420,7 +420,18 @@ export function TimeSlotPickerSlot({
       )}
       {...rest}
     >
-      {formatTimeMinutes(minutes, ctx.timeFormat)}
+      {isSelected ? (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "h-1.5 w-1.5 shrink-0 rounded-full",
+            ctx.variant === "accent"
+              ? "bg-[var(--ui-accent-fg)]"
+              : "bg-[var(--ui-accent)]"
+          )}
+        />
+      ) : null}
+      <span>{formatTimeMinutes(minutes, ctx.timeFormat)}</span>
     </button>
   );
 }

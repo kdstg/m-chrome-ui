@@ -481,9 +481,7 @@ export function DataTable<T extends Record<string, unknown>>({
                       "mx-auto flex h-4 w-4 items-center justify-center rounded-[5px] border transition-colors outline-none",
                       "focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)]",
                       allOnPageSelected || someOnPageSelected
-                        ? variant === "accent"
-                          ? "border-[var(--ui-accent-active)] bg-[var(--ui-accent-active)] text-[var(--ui-accent-fg)]"
-                          : "border-[var(--ui-cta-bg)] bg-[var(--ui-cta-bg)] text-[var(--ui-cta-fg)]"
+                        ? "border-[var(--ui-accent)] bg-[var(--ui-accent)] text-[var(--ui-accent-fg)]"
                         : "border-[var(--ui-hairline-strong)] bg-transparent text-transparent"
                     )}
                   >
@@ -541,10 +539,7 @@ export function DataTable<T extends Record<string, unknown>>({
                         className={cn(
                           "inline-flex items-center gap-1.5 rounded-[6px] py-0.5 transition-colors outline-none",
                           "hover:text-[var(--ui-fg)] focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)]",
-                          sortRule &&
-                            (variant === "accent"
-                              ? "text-[var(--ui-accent)]"
-                              : "text-[var(--ui-fg)]"),
+                          sortRule && "text-[var(--ui-fg)]",
                           align === "right" && "flex-row-reverse"
                         )}
                       >
@@ -552,9 +547,9 @@ export function DataTable<T extends Record<string, unknown>>({
                         <span className="inline-flex items-center gap-0.5 tabular-nums">
                           {sortRule ? (
                             sortRule.desc ? (
-                              <ArrowDown className="h-3 w-3" strokeWidth={1.8} />
+                              <ArrowDown className="h-3 w-3 text-[var(--ui-accent)]" strokeWidth={1.9} />
                             ) : (
-                              <ArrowUp className="h-3 w-3" strokeWidth={1.8} />
+                              <ArrowUp className="h-3 w-3 text-[var(--ui-accent)]" strokeWidth={1.9} />
                             )
                           ) : (
                             <ArrowUpDown
@@ -563,7 +558,7 @@ export function DataTable<T extends Record<string, unknown>>({
                             />
                           )}
                           {sorts.length > 1 && sortRule ? (
-                            <span className="font-mono text-[10px] opacity-80">
+                            <span className="font-mono text-[10px] font-medium text-[var(--ui-accent)]">
                               {sortIdx + 1}
                             </span>
                           ) : null}
@@ -644,9 +639,7 @@ export function DataTable<T extends Record<string, unknown>>({
                       className={cn(
                         "transition-colors duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)]",
                         isSelected
-                          ? variant === "accent"
-                            ? "bg-[var(--ui-accent-tint)]"
-                            : "bg-[var(--ui-tile)]/75"
+                          ? "bg-[color-mix(in_srgb,var(--ui-accent)_7%,transparent)]"
                           : "hover:bg-[var(--ui-tile)]/45",
                         onRowClick && "cursor-pointer"
                       )}
@@ -666,9 +659,7 @@ export function DataTable<T extends Record<string, unknown>>({
                               "mx-auto flex h-4 w-4 items-center justify-center rounded-[5px] border transition-colors outline-none",
                               "focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)]",
                               isSelected
-                                ? variant === "accent"
-                                  ? "border-[var(--ui-accent-active)] bg-[var(--ui-accent-active)] text-[var(--ui-accent-fg)]"
-                                  : "border-[var(--ui-cta-bg)] bg-[var(--ui-cta-bg)] text-[var(--ui-cta-fg)]"
+                                ? "border-[var(--ui-accent)] bg-[var(--ui-accent)] text-[var(--ui-accent-fg)]"
                                 : "border-[var(--ui-hairline-strong)] bg-transparent text-transparent"
                             )}
                           >
@@ -697,7 +688,7 @@ export function DataTable<T extends Record<string, unknown>>({
                             <ChevronDown
                               className={cn(
                                 "h-3.5 w-3.5 transition-transform duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)]",
-                                isExpanded && "rotate-180 text-[var(--ui-fg)]"
+                                isExpanded && "rotate-180 text-[var(--ui-accent)]"
                               )}
                               strokeWidth={1.6}
                             />

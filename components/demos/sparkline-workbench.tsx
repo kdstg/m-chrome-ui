@@ -181,13 +181,14 @@ export function SparklineWorkbench({ registryItems }: SparklineWorkbenchProps) {
                     {activeRps.label}
                   </span>
                 </div>
-                <div className="text-[24px] font-medium leading-none tracking-[0.06px] text-[var(--ui-fg)] tabular-nums">
+                <div className="mb-1 text-[24px] font-medium leading-none tracking-[0.06px] text-[var(--ui-fg)] tabular-nums">
                   {activeRps.value.toLocaleString()}
                 </div>
                 <Sparkline
                   data={RPS_DATA}
                   type="area"
                   curve="smooth"
+                  variant="accent"
                   height={56}
                   onActiveIndexChange={setRpsIdx}
                   formatValue={(v) => `${v.toLocaleString()} req/s`}
@@ -205,7 +206,7 @@ export function SparklineWorkbench({ registryItems }: SparklineWorkbenchProps) {
                     {activeLat.label}
                   </span>
                 </div>
-                <div className="text-[24px] font-medium leading-none tracking-[0.06px] text-[var(--ui-fg)] tabular-nums">
+                <div className="mb-1 text-[24px] font-medium leading-none tracking-[0.06px] text-[var(--ui-fg)] tabular-nums">
                   {activeLat.value} ms
                 </div>
                 <Sparkline
@@ -230,7 +231,7 @@ export function SparklineWorkbench({ registryItems }: SparklineWorkbenchProps) {
                     {activeInst.label}
                   </span>
                 </div>
-                <div className="text-[24px] font-medium leading-none tracking-[0.06px] text-[var(--ui-fg)] tabular-nums">
+                <div className="mb-1 text-[24px] font-medium leading-none tracking-[0.06px] text-[var(--ui-fg)] tabular-nums">
                   {activeInst.value}
                 </div>
                 <Sparkline

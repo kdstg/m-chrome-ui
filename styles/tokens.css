@@ -42,6 +42,8 @@
   --ui-accent-active: var(--ui-accent);
   --ui-accent-fg: #ffffff;
   --ui-accent-tint: rgba(59, 130, 246, 0.14);
+  --ui-accent-soft: color-mix(in srgb, var(--ui-accent) 14%, transparent);
+  --ui-accent-subtle: color-mix(in srgb, var(--ui-accent) 8%, transparent);
   --ui-accent-border: rgba(59, 130, 246, 0.28);
   --ui-focus-ring: var(--ui-accent-active);
 
@@ -163,6 +165,8 @@
   /* --- Accent Swap --- */
   --ui-accent-active: var(--ui-accent-deep);
   --ui-accent-tint: rgba(37, 99, 235, 0.1);
+  --ui-accent-soft: color-mix(in srgb, var(--ui-accent) 14%, transparent);
+  --ui-accent-subtle: color-mix(in srgb, var(--ui-accent) 8%, transparent);
   --ui-accent-border: rgba(37, 99, 235, 0.26);
   --ui-focus-ring: var(--ui-accent-deep);
 

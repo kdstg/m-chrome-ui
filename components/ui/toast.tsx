@@ -133,7 +133,7 @@ function ToastProgressBar({ record }: { record: ToastRecord }) {
             ? "bg-[var(--ui-status-warning)]"
             : record.variant === "error"
             ? "bg-[var(--ui-status-danger)]"
-            : "bg-[var(--ui-fg-muted)]"
+            : "bg-[var(--ui-accent)]"
         )}
         style={{ transform: `scaleX(${ratio})` }}
       />
@@ -290,7 +290,7 @@ function ToastCardItem({
         >
           {record.loading ? (
             <Loader2
-              className="h-4 w-4 animate-spin text-[var(--ui-fg-secondary)]"
+              className="h-4 w-4 animate-spin text-[var(--ui-accent)]"
               strokeWidth={1.75}
             />
           ) : record.variant === "success" ? (
@@ -308,10 +308,8 @@ function ToastCardItem({
               className="h-4 w-4 text-[var(--ui-status-danger)]"
               strokeWidth={1.8}
             />
-          ) : record.variant === "accent" ? (
-            <span className="h-2 w-2 rounded-full bg-[var(--ui-accent)]" />
           ) : (
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--ui-fg-secondary)]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--ui-accent)]" />
           )}
         </span>
 
@@ -349,7 +347,7 @@ function ToastCardItem({
                     toast.dismiss(record.id);
                   }}
                   className={cn(
-                    "inline-flex h-7 items-center rounded-[100px] px-3 text-[12px] font-medium transition-colors outline-none focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)]",
+                    "inline-flex h-7 items-center rounded-[100px] px-3 text-[12px] font-medium transition-[background-color,box-shadow] outline-none hover:shadow-[0_0_0_2px_var(--ui-accent-soft)] focus-visible:shadow-[0_0_0_2px_var(--ui-accent)]",
                     record.variant === "accent"
                       ? "bg-[var(--ui-accent-active)] text-[var(--ui-accent-fg)]"
                       : "bg-[var(--ui-cta-bg)] text-[var(--ui-cta-fg)] hover:bg-[var(--ui-cta-bg-hover)]"

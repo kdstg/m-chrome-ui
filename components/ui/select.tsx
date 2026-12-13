@@ -721,11 +721,7 @@ export function SelectItem({
     }
   }, [isHighlighted, ctx.scrollActiveIntoViewRef]);
 
-  const highlightBg = isHighlighted
-    ? ctx.variant === "accent" && isSelected
-      ? "bg-[var(--ui-accent-tint)]"
-      : "bg-[var(--ui-tile)]"
-    : "";
+  const highlightBg = isHighlighted ? "bg-[var(--ui-tile)]" : "";
 
   return (
     <div
@@ -763,7 +759,7 @@ export function SelectItem({
         ctx.triggerRef.current?.focus({ preventScroll: true });
       }}
       className={cn(
-        "flex items-center justify-between gap-3 rounded-[12px] px-3 py-2",
+        "relative flex items-center justify-between gap-3 rounded-[12px] px-3 py-2",
         "transition-colors duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] select-none",
         disabled
           ? "opacity-40 cursor-not-allowed"
@@ -773,6 +769,12 @@ export function SelectItem({
       )}
       {...rest}
     >
+      {isHighlighted ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-1.5 left-0.5 w-[2px] rounded-full bg-[var(--ui-accent)]"
+        />
+      ) : null}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span
           className={cn(
@@ -801,12 +803,7 @@ export function SelectItem({
         <span className="flex h-3.5 w-3.5 items-center justify-center">
           {isSelected ? (
             <Check
-              className={cn(
-                "h-3.5 w-3.5",
-                ctx.variant === "accent"
-                  ? "text-[var(--ui-accent-active)]"
-                  : "text-[var(--ui-fg)]"
-              )}
+              className="h-3.5 w-3.5 text-[var(--ui-accent)]"
               strokeWidth={1.75}
             />
           ) : null}

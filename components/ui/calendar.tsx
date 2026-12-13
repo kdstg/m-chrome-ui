@@ -693,20 +693,12 @@ export function CalendarRoot(props: CalendarProps) {
     return { from, to, blocked: false };
   }, [dragRange, isRangeMode, rangeValue, hoveredDate, isRangeCandidateBlocked]);
 
-  const activeAccentBg =
-    variant === "accent"
-      ? "bg-[var(--ui-accent-active)] text-[var(--ui-accent-fg)]"
-      : "bg-[var(--ui-cta-bg)] text-[var(--ui-cta-fg)]";
+  const activeAccentBg = "bg-[var(--ui-accent)] text-[var(--ui-accent-fg)]";
 
   const activeBandBg =
-    variant === "accent"
-      ? "bg-[var(--ui-accent-tint)]"
-      : "bg-[var(--ui-slider-rail)]";
+    "bg-[color-mix(in_srgb,var(--ui-accent)_15%,transparent)]";
 
-  const todayDotSelectedBg =
-    variant === "accent"
-      ? "bg-[var(--ui-accent-fg)]"
-      : "bg-[var(--ui-cta-fg)]";
+  const todayDotSelectedBg = "bg-[var(--ui-accent-fg)]";
 
   const isFullCalendarDisabled = disabled === true;
 
@@ -997,7 +989,7 @@ export function CalendarRoot(props: CalendarProps) {
                                 "pointer-events-none absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full",
                                 isSelected
                                   ? todayDotSelectedBg
-                                  : "bg-[var(--ui-fg)]"
+                                  : "bg-[var(--ui-accent)]"
                               )}
                             />
                           ) : null}

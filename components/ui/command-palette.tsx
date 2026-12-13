@@ -943,9 +943,13 @@ export function CommandInput({
                   ctx.inputRef.current?.focus({ preventScroll: true });
                 }}
                 data-slot="command-breadcrumb"
-                className="inline-flex h-6 items-center rounded-[8px] bg-[var(--ui-track)] px-2 text-[12px] font-medium text-[var(--ui-fg-secondary)] transition-colors hover:text-[var(--ui-fg)] outline-none"
+                className="inline-flex h-6 items-center gap-1.5 rounded-[8px] bg-[var(--ui-track)] px-2 text-[12px] font-medium text-[var(--ui-fg-secondary)] transition-colors hover:text-[var(--ui-fg)] outline-none"
               >
-                {ctx.getPageLabel(pageId)}
+                <span
+                  aria-hidden="true"
+                  className="h-[5px] w-[5px] shrink-0 rounded-full bg-[var(--ui-accent)]"
+                />
+                <span>{ctx.getPageLabel(pageId)}</span>
               </button>
             ))}
           </div>
@@ -1034,12 +1038,7 @@ export function CommandInput({
               repeat: Infinity,
               ease: "linear",
             }}
-            className={cn(
-              "absolute inset-y-0 left-0 w-2/5 rounded-full",
-              ctx.variant === "accent"
-                ? "bg-[var(--ui-accent)]"
-                : "bg-[var(--ui-fg-secondary)]"
-            )}
+            className="absolute inset-y-0 left-0 w-2/5 rounded-full bg-[var(--ui-accent)]"
           />
         ) : null}
       </div>
@@ -1384,25 +1383,23 @@ export function CommandItem({
           disabled
             ? "opacity-40 cursor-not-allowed text-[var(--ui-fg-disabled)]"
             : isActive
-            ? ctx.variant === "accent"
-              ? "bg-[var(--ui-accent-tint)] text-[var(--ui-fg)]"
-              : "bg-[var(--ui-tile)] text-[var(--ui-fg)]"
+            ? "bg-[color-mix(in_srgb,var(--ui-accent)_7%,var(--ui-tile))] text-[var(--ui-fg)]"
             : "text-[var(--ui-fg-secondary)] hover:text-[var(--ui-fg)]",
           className
         )}
         {...rest}
       >
-        {isActive && ctx.variant === "accent" ? (
+        {isActive ? (
           <span
             aria-hidden="true"
-            className="absolute bottom-2 left-1 top-2 w-[2.5px] rounded-full bg-[var(--ui-accent)]"
+            className="absolute bottom-2 left-1 top-2 w-[2px] rounded-full bg-[var(--ui-accent)]"
           />
         ) : null}
 
         <div
           className={cn(
             "flex min-w-0 flex-1 items-center gap-3",
-            ctx.variant === "accent" && isActive && "pl-1"
+            isActive && "pl-1"
           )}
         >
           {icon ? (

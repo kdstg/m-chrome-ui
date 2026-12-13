@@ -286,8 +286,8 @@ export function DrawerWorkbench({ registryItems }: DrawerWorkbenchProps) {
                             onClick={() => setSnapPoint(pt)}
                             className={
                               snapPoint === pt
-                                ? "inline-flex h-8 items-center rounded-[100px] bg-[var(--ui-cta-bg)] px-3.5 font-mono text-[12px] font-medium text-[var(--ui-cta-fg)]"
-                                : "inline-flex h-8 items-center rounded-[100px] bg-[var(--ui-tile)] px-3.5 font-mono text-[12px] text-[var(--ui-fg-secondary)]"
+                                ? "inline-flex h-8 items-center gap-1.5 rounded-[100px] border border-[var(--ui-accent)] bg-[color-mix(in_srgb,var(--ui-accent)_12%,transparent)] px-3.5 font-mono text-[12px] font-medium text-[var(--ui-fg)]"
+                                : "inline-flex h-8 items-center rounded-[100px] border border-transparent bg-[var(--ui-tile)] px-3.5 font-mono text-[12px] text-[var(--ui-fg-secondary)]"
                             }
                           >
                             {Math.round(pt * 100)}%

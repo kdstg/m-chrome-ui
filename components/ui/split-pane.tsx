@@ -592,14 +592,16 @@ export function SplitPaneHandle({
         aria-hidden="true"
         className={cn(
           "transition-colors duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)]",
-          isHorizontal ? "h-full w-px" : "w-full h-px",
+          isHorizontal
+            ? isDragging
+              ? "h-full w-[1.5px]"
+              : "h-full w-px"
+            : isDragging
+              ? "w-full h-[1.5px]"
+              : "w-full h-px",
           isDragging
-            ? ctx.variant === "accent"
-              ? "bg-[var(--ui-accent)]"
-              : "bg-[var(--ui-fg)]"
-            : ctx.variant === "accent"
-            ? "bg-[var(--ui-hairline)] group-hover/handle:bg-[var(--ui-accent)] group-focus-visible/handle:bg-[var(--ui-accent)]"
-            : "bg-[var(--ui-hairline)] group-hover/handle:bg-[var(--ui-hairline-strong)] group-focus-visible/handle:bg-[var(--ui-focus-ring)]"
+            ? "bg-[var(--ui-accent)]"
+            : "bg-[var(--ui-hairline)] group-hover/handle:bg-[var(--ui-accent)] group-focus-visible/handle:bg-[var(--ui-accent)]"
         )}
       />
 
@@ -611,12 +613,8 @@ export function SplitPaneHandle({
             "absolute rounded-full transition-colors duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)]",
             isHorizontal ? "h-7 w-1" : "h-1 w-7",
             isDragging
-              ? ctx.variant === "accent"
-                ? "bg-[var(--ui-accent)]"
-                : "bg-[var(--ui-fg)]"
-              : ctx.variant === "accent"
-              ? "bg-[var(--ui-hairline-strong)] group-hover/handle:bg-[var(--ui-accent)] group-focus-visible/handle:bg-[var(--ui-accent)]"
-              : "bg-[var(--ui-hairline-strong)] group-hover/handle:bg-[var(--ui-fg-secondary)] group-focus-visible/handle:bg-[var(--ui-focus-ring)]"
+              ? "bg-[var(--ui-accent)]"
+              : "bg-[var(--ui-hairline-strong)] group-hover/handle:bg-[var(--ui-accent)] group-focus-visible/handle:bg-[var(--ui-accent)]"
           )}
         />
       ) : null}

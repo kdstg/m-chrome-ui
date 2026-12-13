@@ -506,10 +506,10 @@ export function TreeViewRoot({
                 );
               })}
 
-              {variant === "accent" && isSelected ? (
+              {isSelected ? (
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-1.5 left-1 top-1.5 w-[2.5px] rounded-full bg-[var(--ui-accent)]"
+                  className="absolute bottom-1.5 left-1 top-1.5 w-[2px] rounded-full bg-[var(--ui-accent)]"
                 />
               ) : null}
 
@@ -533,7 +533,7 @@ export function TreeViewRoot({
               >
                 {isLoading ? (
                   <Loader2
-                    className="h-3.5 w-3.5 animate-spin text-[var(--ui-fg-secondary)]"
+                    className="h-3.5 w-3.5 animate-spin text-[var(--ui-accent)]"
                     strokeWidth={1.6}
                   />
                 ) : (
@@ -551,8 +551,8 @@ export function TreeViewRoot({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "flex h-4 w-4 shrink-0 items-center justify-center",
-                    isSelected ? "text-[var(--ui-fg)]" : "text-[var(--ui-fg-muted)]"
+                    "flex h-4 w-4 shrink-0 items-center justify-center transition-colors",
+                    isSelected ? "text-[var(--ui-accent)]" : "text-[var(--ui-fg-muted)]"
                   )}
                 >
                   {node.icon}

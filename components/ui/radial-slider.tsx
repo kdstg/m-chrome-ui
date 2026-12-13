@@ -356,8 +356,9 @@ export function RadialSliderRoot({
     progress,
   ]);
 
-  const activeStroke =
-    variant === "accent" ? "var(--ui-accent-active)" : "var(--ui-cta-bg)";
+  const activeStroke = "var(--ui-accent)";
+  const tickStroke =
+    variant === "accent" ? "var(--ui-accent)" : "var(--ui-cta-bg)";
 
   const contextValue = useMemo<RadialSliderContextValue>(
     () => ({
@@ -462,7 +463,7 @@ export function RadialSliderRoot({
               y1={t.y1}
               x2={t.x2}
               y2={t.y2}
-              stroke={t.active ? activeStroke : "var(--ui-hairline-strong)"}
+              stroke={t.active ? tickStroke : "var(--ui-hairline-strong)"}
               strokeWidth={i % 4 === 0 ? 1.5 : 1}
               strokeLinecap="round"
               style={{
@@ -499,8 +500,8 @@ export function RadialSliderRoot({
             cy={thumbPoint.y}
             r={6.5}
             fill="var(--ui-slider-thumb-bg)"
-            stroke="var(--ui-hairline-strong)"
-            strokeWidth={1}
+            stroke={isDragging ? "var(--ui-accent)" : "var(--ui-hairline-strong)"}
+            strokeWidth={isDragging ? 1.75 : 1}
           />
         </svg>
 
