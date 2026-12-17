@@ -230,9 +230,9 @@ export function CodeBlock({
     <button
       type="button"
       onClick={handleCopy}
-      aria-label={copied ? "Copied to clipboard" : "Copy code to clipboard"}
+      aria-label={copied ? "Copied command" : "Copy command"}
       className={cn(
-        "inline-flex h-7 min-w-[76px] items-center justify-center gap-1.5 rounded-[100px] px-2.5 text-[12px] font-medium",
+        "inline-flex h-7 min-w-[32px] items-center justify-center gap-1.5 rounded-[100px] px-2 text-[12px] font-medium sm:min-w-[76px] sm:px-2.5",
         "bg-[var(--ui-tile)] text-[var(--ui-fg-secondary)]",
         "transition-colors duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)]",
         "hover:bg-[var(--ui-tab-active)] hover:text-[var(--ui-fg)]",
@@ -241,13 +241,13 @@ export function CodeBlock({
     >
       {copied ? (
         <>
-          <Check className="h-3.5 w-3.5 text-[var(--ui-fg)]" />
-          <span className="text-[var(--ui-fg)]">Copied</span>
+          <Check className="h-3.5 w-3.5 text-[var(--ui-status-positive)] sm:text-[var(--ui-fg)]" />
+          <span className="hidden text-[var(--ui-fg)] sm:inline">Copied</span>
         </>
       ) : (
         <>
           <Copy className="h-3.5 w-3.5" />
-          <span>Copy</span>
+          <span className="hidden sm:inline">Copy</span>
         </>
       )}
     </button>
@@ -257,14 +257,14 @@ export function CodeBlock({
     return (
       <div
         className={cn(
-          "flex items-center justify-between gap-3 rounded-[var(--ui-radius-control)] bg-[var(--ui-code-bg)] ui-bento-surface px-4 py-2.5",
+          "flex items-center justify-between gap-2 rounded-[var(--ui-radius-control)] bg-[var(--ui-code-bg)] ui-bento-surface py-2 pl-3.5 pr-2 sm:gap-3 sm:py-2.5 sm:pl-4 sm:pr-2.5",
           className
         )}
       >
-        <pre className="min-w-0 flex-1 overflow-x-auto font-mono text-[13px] leading-[1.65]">
-          <code>
+        <pre className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap pr-4 font-mono text-[12.5px] leading-[1.65] [mask-image:linear-gradient(to_right,black_calc(100%-20px),transparent)] [scrollbar-width:none] sm:pr-0 sm:text-[13px] sm:[mask-image:none] [&::-webkit-scrollbar]:hidden">
+          <code className="whitespace-nowrap">
             {lines.map((lineTokens, lineIdx) => (
-              <span key={lineIdx} className="block whitespace-pre">
+              <span key={lineIdx} className="inline whitespace-nowrap">
                 {lineTokens.map((tok, tokIdx) => (
                   <span key={tokIdx} className={TOKEN_CLASS[tok.kind]}>
                     {tok.text}

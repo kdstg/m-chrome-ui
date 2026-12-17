@@ -354,7 +354,7 @@ export function ToastWorkbench({ registryItems }: ToastWorkbenchProps) {
             codeFilename="positioned-toaster.tsx"
           >
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--ui-radius-tile)] bg-[var(--ui-tile)] ui-bento-surface p-[var(--ui-tile-pad)]">
-              <div className="flex flex-wrap items-center gap-2 rounded-[100px] bg-[var(--ui-track)] p-[4px]">
+              <div className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-[var(--ui-track)] p-2 sm:gap-2 sm:rounded-full sm:p-[4px]">
                 {POSITIONS.map((pos) => {
                   const active = position === pos.value;
                   return (
@@ -366,7 +366,7 @@ export function ToastWorkbench({ registryItems }: ToastWorkbenchProps) {
                         toast(`Anchor moved → ${pos.label}`);
                       }}
                       className={cn(
-                        "h-8 rounded-[100px] px-3.5 text-[12px] font-medium transition-colors outline-none",
+                        "h-8 whitespace-nowrap rounded-full px-3.5 text-[12px] font-medium transition-colors outline-none",
                         active
                           ? "bg-[var(--ui-tab-active)] text-[var(--ui-fg)] shadow-[var(--ui-tab-shadow)]"
                           : "text-[var(--ui-fg-muted)] hover:text-[var(--ui-fg-secondary)]"

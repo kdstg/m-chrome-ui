@@ -518,7 +518,7 @@ export function OverviewWorkbench({ catalog }: OverviewWorkbenchProps) {
                 <div
                   role="group"
                   aria-label="Select primitive"
-                  className="relative flex flex-wrap items-center rounded-[100px] bg-[var(--ui-track)] p-[4px]"
+                  className="relative flex flex-wrap items-center gap-1.5 rounded-2xl bg-[var(--ui-track)] p-2 sm:gap-2 sm:p-2.5"
                 >
                   {QUICKSTART_PRIMITIVES.map((item) => {
                     const active = selectedPrimitive === item.name;
@@ -529,7 +529,7 @@ export function OverviewWorkbench({ catalog }: OverviewWorkbenchProps) {
                         aria-pressed={active}
                         onClick={() => setSelectedPrimitive(item.name)}
                         className={cn(
-                          "relative z-10 flex h-7 items-center rounded-[100px] px-3 text-[12px] font-medium",
+                          "relative z-10 inline-flex items-center whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium sm:text-[13px]",
                           "transition-colors duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] outline-none",
                           "focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)]",
                           active
@@ -541,7 +541,7 @@ export function OverviewWorkbench({ catalog }: OverviewWorkbenchProps) {
                           <motion.span
                             layoutId={`overview-prim-${quickstartId}`}
                             transition={UI_TRANSITION.base}
-                            className="absolute inset-0 -z-10 rounded-[100px] bg-[var(--ui-tab-active)] shadow-[var(--ui-tab-shadow)]"
+                            className="absolute inset-0 -z-10 rounded-full bg-[var(--ui-tab-active)] shadow-[var(--ui-tab-shadow)]"
                           />
                         ) : null}
                         {item.label}

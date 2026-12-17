@@ -232,28 +232,36 @@ export function CommandPaletteWorkbench({
             code={GLOBAL_MODAL_CODE}
             codeFilename="global-command-palette.tsx"
           >
-            <div className="flex flex-col gap-6 rounded-[var(--ui-radius-tile)] bg-[var(--ui-tile)] ui-bento-surface p-[var(--ui-tile-pad)]">
-              <div className="flex flex-col items-center justify-center gap-4 py-6">
+            <div className="flex h-auto min-h-[220px] flex-col justify-between gap-6 rounded-[var(--ui-radius-tile)] bg-[var(--ui-tile)] ui-bento-surface p-[var(--ui-tile-pad)] pb-5 sm:pb-[var(--ui-tile-pad)]">
+              <div className="flex flex-col items-center justify-center gap-4 py-4 sm:py-6">
                 <button
                   type="button"
                   onClick={() => setDialogOpen(true)}
-                  className="inline-flex h-12 items-center gap-4 rounded-[100px] bg-[var(--ui-card)] ui-bento-surface px-5 text-[14px] font-medium text-[var(--ui-fg)] shadow-[var(--ui-tab-shadow)] transition-colors duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] hover:bg-[var(--ui-tab-active)] outline-none focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)]"
+                  className="inline-flex min-h-[44px] max-w-full items-center justify-center gap-3 whitespace-nowrap rounded-[100px] bg-[var(--ui-card)] ui-bento-surface px-4 py-2.5 text-sm font-medium text-[var(--ui-fg)] shadow-[var(--ui-tab-shadow)] transition-colors duration-[var(--ui-dur-fast)] ease-[var(--ui-ease)] hover:bg-[var(--ui-tab-active)] outline-none focus-visible:shadow-[0_0_0_2px_var(--ui-focus-ring)] sm:h-12 sm:gap-4 sm:px-5 sm:py-0 sm:text-[15px]"
                 >
-                  <span>Open Command Palette</span>
-                  <Command.Shortcut keys={["⌘", "K"]} />
+                  <span className="whitespace-nowrap">
+                    Open Command Palette
+                  </span>
+                  <Command.Shortcut
+                    keys={["⌘", "K"]}
+                    className="hidden sm:inline-flex"
+                  />
                 </button>
 
                 <div className="flex flex-wrap items-center justify-center gap-2 text-[12px] text-[var(--ui-fg-muted)]">
                   {[
-                    'Try "reg" → Enter',
-                    "Press ⌫ to go back",
-                    "Press ⌘K anywhere",
+                    { text: 'Try "reg" → Enter', desktopOnly: false },
+                    { text: "Press ⌫ to go back", desktopOnly: false },
+                    { text: "Press ⌘K anywhere", desktopOnly: true },
                   ].map((hint) => (
                     <span
-                      key={hint}
-                      className="rounded-[100px] bg-[var(--ui-card)] px-3 py-1 font-mono text-[11px] text-[var(--ui-fg-secondary)]"
+                      key={hint.text}
+                      className={cn(
+                        "items-center whitespace-nowrap rounded-[100px] bg-[var(--ui-card)] px-3 py-1 font-mono text-[11px] text-[var(--ui-fg-secondary)]",
+                        hint.desktopOnly ? "hidden sm:inline-flex" : "inline-flex"
+                      )}
                     >
-                      {hint}
+                      {hint.text}
                     </span>
                   ))}
                 </div>
